@@ -1,0 +1,67 @@
+{
+  "name": "htransferps5",
+  "productName": "HTransferPS5",
+  "version": "0.1.0",
+  "description": "A local PS5 save backup companion for desktop and MCP clients.",
+  "license": "GPL-3.0-only",
+  "author": "HTransferPS5 contributors",
+  "type": "module",
+  "main": "app/main.mjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "mcp": "node mcp/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux",
+    "test:ui": "node test/ui.e2e.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "playwright": "^1.65.1"
+  },
+  "build": {
+    "appId": "dev.htransferps5.desktop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app/**/*",
+      "assets/cover.webp",
+      "assets/icon.png",
+      "lib/**/*",
+      "LICENSE",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.utilities",
+      "identity": "-"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "maintainer": "HTransferPS5 contributors"
+    }
+  }
+}

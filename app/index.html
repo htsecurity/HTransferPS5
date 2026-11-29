@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>HTransferPS5</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="renderer.mjs"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img src="../assets/icon.png" width="46" height="46" alt=""><span>HTransferPS5</span></div>
+    <nav id="nav" aria-label="Navegación principal">
+      <button type="button" data-page="home" data-icon="home" aria-current="page">Inicio</button>
+      <button type="button" data-page="library" data-icon="layers">Biblioteca</button>
+      <button type="button" data-page="transfer" data-icon="transfer">Transferencia</button>
+      <button type="button" data-page="mcp" data-icon="spark">Conectar IA</button>
+    </nav>
+    <p class="platform" id="platform">Aplicación de escritorio</p>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <div class="crumb"><span data-icon="home"></span><span aria-hidden="true" data-icon="right"></span><span id="page-name">Inicio</span></div>
+      <button type="button" class="connection" id="connection" data-page="transfer"><span aria-hidden="true"></span><span id="connection-label">Buscando GarlicTransfer…</span></button>
+    </header>
+    <div class="content">
+      <section id="home" class="view" aria-label="Inicio">
+        <div class="hero">
+          <div class="hero-content">
+            <h1>Tus partidas, a salvo.</h1>
+            <p>Crea, verifica y exporta copias de tus guardados de PS5.</p>
+            <div class="actions"><button type="button" class="primary" data-action="create" data-icon="database">Crear copia</button><button type="button" class="secondary" data-action="launch" data-icon="external">Abrir GarlicTransfer</button></div>
+          </div>
+        </div>
+        <div class="stages" aria-label="Flujo de trabajo">
+          <button type="button" data-page="transfer" data-mode="receive"><span data-icon="laptop"></span><span><strong>1. Recibir</strong><small>Descarga tus guardados al Mac con GarlicTransfer.</small></span></button>
+          <span class="stage-arrow" data-icon="right" aria-hidden="true"></span>
+          <button type="button" data-action="create"><span data-icon="database"></span><span><strong>2. Guardar</strong><small>Crea una copia local y comprueba su integridad.</small></span></button>
+          <span class="stage-arrow" data-icon="right" aria-hidden="true"></span>
+          <button type="button" data-page="transfer" data-mode="send"><span data-icon="upload"></span><span><strong>3. Enviar</strong><small>Devuelve tus archivos a la PS5 cuando lo necesites.</small></span></button>
+        </div>
+        <section class="panel recent" aria-labelledby="recent-heading">
+          <div class="section-head"><h2 id="recent-heading">Copias recientes</h2><button type="button" class="text-button" data-page="library" data-icon-end="right">Ver biblioteca</button></div>
+          <div id="recent-list" class="backup-list" aria-live="polite"></div>
+        </section>
+      </section>
+      <section id="library" class="view" hidden>
+        <div class="page-head"><div><h1>Biblioteca</h1><p>Tus copias locales y su verificación.</p></div><button type="button" class="primary" data-action="create" data-icon="database">Crear copia</button></div>
+        <section class="panel" aria-label="Copias locales"><div class="list-toolbar"><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar por nombre…" aria-label="Buscar por nombre"></label><span id="library-count"></span></div><div id="library-list" class="backup-list" aria-live="polite"></div></section>
+      </section>
+      <section id="transfer" class="view" hidden>
+        <div class="page-head"><div><h1>Transferencia</h1><p>Elige el sentido de la copia y sigue los pasos con tu consola.</p></div></div>
+        <div class="panel guide-status"><div><h2>GarlicTransfer</h2><p id="transfer-status"></p></div><div class="actions"><button type="button" class="secondary" id="recheck" data-action="refresh">Volver a comprobar</button><button type="button" class="primary" data-action="launch" data-icon="external">Abrir GarlicTransfer</button></div></div>
+        <div class="panel guide"><div class="switch" aria-label="Sentido de la transferencia"><button type="button" data-mode="receive" aria-pressed="true" data-icon="laptop">Recibir de PS5</button><button type="button" data-mode="send" aria-pressed="false" data-icon="upload">Enviar a PS5</button></div>
+          <ol id="receive-steps" class="steps"><li><strong>Abre GarlicTransfer.</strong> Busca tu consola en la misma red y selecciónala como destino OFW.</li><li><strong>Elige PS5 to PC.</strong> Abre la lista de guardados. Si la app lo solicita, confirma desde la consola.</li><li><strong>Descarga el juego o perfil.</strong> Al terminar, selecciona su carpeta en HTransferPS5 y crea una copia.</li></ol>
+          <ol id="send-steps" class="steps" hidden><li><strong>Verifica y exporta una copia.</strong> Para un envío completo, conserva la carpeta de perfil y sus metadatos de transferencia.</li><li><strong>Abre PC to PS5 en GarlicTransfer.</strong> Selecciona la copia y la cuenta de destino. Conserva un respaldo actual antes de reemplazar datos de la consola.</li><li><strong>Confirma desde la PS5.</strong> Ve a Ajustes → Sistema → Software del sistema → Transferencia de datos. Elige GarlicTransfer y sigue las instrucciones.</li></ol>
+          <button type="button" class="text-button" data-action="official" data-icon-end="external">Ver ayuda de PlayStation</button>
+        </div>
+      </section>
+      <section id="mcp" class="view" hidden>
+        <div class="page-head"><div><h1>Conectar IA</h1><p>Consulta y verifica tu biblioteca desde un cliente MCP local.</p></div></div>
+        <section class="panel mcp-panel"><h2>Configurar el servidor</h2><p>Instala Node.js 22 o posterior. Descarga el código de HTransferPS5, ejecuta <code>npm ci</code> y copia esta configuración a tu cliente. Si usas la aplicación empaquetada, sustituye la ruta por la carpeta donde descargaste el código.</p><pre id="config" aria-label="Configuración MCP"></pre><div class="actions"><button type="button" class="primary" data-action="copy-config" data-icon="copy">Copiar configuración</button><button type="button" class="secondary" data-action="mcp-docs" data-icon="external">Abrir guía MCP</button></div></section>
+        <section class="panel mcp-panel permissions"><h2>Permisos</h2><p>El servidor puede listar, consultar y comprobar la integridad de las copias. Las respuestas incluyen resúmenes y resultados de verificación. La transferencia se confirma desde GarlicTransfer y la consola.</p></section>
+      </section>
+    </div>
+    <div id="notice" class="notice" role="status" hidden></div>
+  </main>
+  <dialog id="create-dialog" aria-labelledby="create-heading">
+    <form id="create-form"><div class="section-head"><h2 id="create-heading">Crear copia</h2><button type="button" class="icon-button" data-action="close-dialog" data-icon="close" aria-label="Cerrar"></button></div>
+      <p>Pon un nombre a la copia y elige la carpeta descargada desde GarlicTransfer.</p>
+      <label>Nombre<input name="name" type="text" maxlength="80" required autofocus placeholder="Mi copia de PS5"></label>
+      <label>Nota opcional<textarea name="note" maxlength="300" rows="3" placeholder="Detalles que quieras recordar"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-action="close-dialog">Cancelar</button><button type="submit" class="primary">Elegir carpeta y guardar</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
