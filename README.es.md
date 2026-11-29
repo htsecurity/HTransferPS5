@@ -6,7 +6,7 @@
 
 Aplicación independiente para macOS, Windows y Linux que organiza tus propias partidas guardadas de PS5 en una biblioteca local. Importa archivos de guardado y sus metadatos compatibles, conserva versiones, comprueba su integridad mediante SHA-256 y exporta una copia de trabajo. Al abrir la aplicación por primera vez, la interfaz se muestra en español o inglés según el idioma del sistema. Puedes cambiarla con el selector de idioma y la aplicación recuerda tu elección.
 
-[Inicio rápido](#inicio-rápido) · [MCP](docs/MCP.es.md) · [Solución de problemas](docs/TROUBLESHOOTING.es.md)
+[Inicio rápido](#inicio-rápido) · [Editor](#editor-de-modo-historia) · [Buscar guardados](#buscar-guardados-públicos) · [MCP](docs/MCP.es.md) · [Solución de problemas](docs/TROUBLESHOOTING.es.md)
 
 ![Inicio de HTransferPS5 con una copia de demostración](docs/screenshots/desktop.webp)
 
@@ -26,9 +26,9 @@ Puedes descargar los paquetes para macOS, Windows y Linux desde [Releases](https
 2. Abre la biblioteca e importa una carpeta local con una copia terminada que contenga archivos `sdimg_*`. Asigna un nombre a la copia y, si te resulta útil, añade una nota para distinguir la versión. Conserva la carpeta de origen.
 3. Selecciona la versión y usa la opción de verificar. Si la verificación es correcta, puedes exportar la versión a una carpeta distinta y conservar la biblioteca como referencia.
 
-La biblioteca funciona sin consola ni conexión a Internet. Para preparar una transferencia, usa la lista de comprobación de la aplicación e instala GarlicTransfer desde la publicación oficial para tu sistema. En macOS, usa la versión 0.4.5 o posterior. HTransferPS5 comprueba la instalación y la declaración de uso de red local del paquete. En Windows y Linux, abre y maneja GarlicTransfer manualmente. [Versiones de GarlicTransfer](https://github.com/earthonion/GarlicTransfer/releases)
+La biblioteca funciona sin consola ni conexión a Internet. En macOS, abre **Transferencia → Instalar GarlicTransfer**. HTransferPS5 descarga y verifica el DMG oficial de la versión 0.4.5, prepara la declaración de uso de red local del paquete e instala la aplicación en `~/Applications`. Al abrir GarlicTransfer, concede el acceso a la red local si macOS lo solicita. Las autorizaciones de GarlicSaves se gestionan en GarlicTransfer cuando una función las pide.
 
-Si la comprobación indica que al paquete le falta la declaración de uso de red local, puedes preparar una copia a partir del DMG oficial de la versión 0.4.5. [Preparar una copia local de GarlicTransfer](docs/TROUBLESHOOTING.es.md#falta-la-declaración-de-uso-de-red-local)
+Si ya tienes GarlicTransfer instalado, HTransferPS5 comprueba la instalación existente. En Windows y Linux, instala y abre GarlicTransfer según las instrucciones de su publicación oficial. [Versiones de GarlicTransfer](https://github.com/earthonion/GarlicTransfer/releases) · [Preparar una copia local en macOS](docs/TROUBLESHOOTING.es.md#falta-la-declaración-de-uso-de-red-local)
 
 ## Recibir copias de tu PS5
 
@@ -49,7 +49,16 @@ Para recuperar una partida mediante las opciones de PlayStation, consulta el alm
 
 ## Editor de modo historia
 
-[GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab) edita una copia descifrada del modo historia, con una guía de trucos, atributos y perfil criminal.
+1. Abre **Editor de guardados → Elegir archivo**. Verás el tipo, tamaño y SHA-256. Los documentos JSON muestran una vista previa de hasta 8 KiB. Los ZIP y otros binarios muestran los primeros 64 bytes en hexadecimal.
+2. Para editar GTA VI, usa una copia descifrada del modo historia en formato JSAV. Instala Python 3.10 o posterior si la aplicación lo solicita. Pulsa **Preparar editor** la primera vez para descargar los módulos de Save Garage y comprobar sus hashes.
+3. Pulsa **Ver datos de la partida** para revisar los trucos desbloqueados, los atributos y el perfil de cada personaje. Marca **Desbloquear los 61 trucos**, **Maximizar atributos de Jason y Lucía** o **Llenar el blindaje**. Puedes ajustar la salud y los perfiles numéricos de ambos personajes. Comprueba el nombre del estado de cada personaje después de cargarlo en el juego.
+4. Pulsa **Guardar una copia editada** y elige un nombre nuevo. Conserva el original y utiliza el flujo de importación de guardados de tu cuenta para enviar la copia editada de vuelta a la consola.
+
+La edición se realiza localmente. Consulta el flujo de descifrado e importación, los ajustes individuales y los ejemplos de perfiles en la guía del editor independiente. [GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)
+
+## Buscar guardados públicos
+
+Abre **Buscar guardados**, escribe el título del juego y pulsa **Buscar en GitHub**. Abre el repositorio o su página de versiones para revisar la descripción, la compatibilidad y las descargas publicadas. **Buscar en la web** abre una consulta por título en tu navegador. Las consultas solo envían el título escrito. Las descargas se gestionan desde las páginas de origen.
 
 ## Privacidad
 

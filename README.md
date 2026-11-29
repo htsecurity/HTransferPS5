@@ -6,7 +6,7 @@
 
 HTransferPS5 is an independent desktop app for macOS, Windows, and Linux that organizes your own PS5 saves in a local library. It imports save files and supported metadata, keeps multiple versions, verifies their integrity with SHA-256, and exports working copies. The app picks English or Spanish based on your system language on first launch. Use the language selector to change it. The app remembers your choice.
 
-[Quick start](#quick-start) · [MCP](docs/MCP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+[Quick start](#quick-start) · [Save editor](#story-mode-editor) · [Find saves](#find-public-saves) · [MCP](docs/MCP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
 ![HTransferPS5 home screen with a sample backup](docs/screenshots/desktop.en.webp)
 
@@ -26,9 +26,9 @@ Download the packages for macOS, Windows, and Linux from [Releases](https://gith
 2. Open the library and import a folder from a completed download that contains `sdimg_*` files. Give the backup a name and add an optional note to identify the version. Keep the source folder.
 3. Select the version and verify it. If verification succeeds, you can export it to a separate folder and keep the archived version in the library.
 
-The library works without a console or an internet connection. To prepare a transfer, use the checklist in the app and install GarlicTransfer from the official release for your system. On macOS, use version 0.4.5 or later. HTransferPS5 checks the installation and the bundle's local network usage description. On Windows and Linux, open and operate GarlicTransfer manually. [GarlicTransfer releases](https://github.com/earthonion/GarlicTransfer/releases)
+The library works without a console or an internet connection. On macOS, choose **Transfer → Install GarlicTransfer**. HTransferPS5 downloads and verifies the official 0.4.5 DMG, prepares the app's local network usage description, and installs it in `~/Applications`. Open GarlicTransfer and allow local network access if macOS asks. For features that require GarlicSaves authorization, complete the sign-in within GarlicTransfer.
 
-If the check finds that the bundle is missing its local network usage description, you can prepare a copy from the official version 0.4.5 DMG. [Prepare a local copy of GarlicTransfer](docs/TROUBLESHOOTING.md#missing-local-network-usage-description)
+HTransferPS5 checks any existing GarlicTransfer installation. On Windows and Linux, follow the official GarlicTransfer release instructions to set it up and open it. [GarlicTransfer releases](https://github.com/earthonion/GarlicTransfer/releases) · [Prepare a local copy on macOS](docs/TROUBLESHOOTING.md#missing-local-network-usage-description)
 
 ## Receive saves from your PS5
 
@@ -49,7 +49,16 @@ To restore a save through PlayStation, see PlayStation Plus cloud storage or USB
 
 ## Story mode editor
 
-GTA VI Save Lab edits a decrypted copy of a story mode save and includes a guide to cheats, attributes, and the criminal profile. [GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)
+1. Choose **Save editor → Choose file** to see its type, size, and SHA-256. JSON documents show a preview of up to 8 KiB. ZIPs and other binary files show the first 64 bytes as hex.
+2. To edit GTA VI, use a decrypted JSAV copy from story mode. Install Python 3.10 or later if prompted. The first time, click **Set up editor** to download the Save Garage modules and verify their hashes.
+3. Click **View save details** to review unlocked cheats, character attributes, and profiles. Select **Unlock all 61 cheats**, **Max out Jason and Lucía’s attributes**, or **Fill armour**. You can also set health and the numeric profile scores for both characters. Check the rating each character receives after loading the copy in the game.
+4. Click **Save an edited copy** and choose a new filename. Keep the original and use your account's save-import workflow to send the copy back to the console.
+
+Edits run locally. For decryption and import steps, individual cheat options, and profile score examples, see the standalone editor guide. [GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)
+
+## Find public saves
+
+Open **Find saves**, enter the game title, and click **Search GitHub**. Open a repository or its releases page to review the description, compatibility information, and published downloads. **Search the web** opens a title search in your browser. Searches send the title you typed. Downloads are managed on the source pages.
 
 ## Privacy
 

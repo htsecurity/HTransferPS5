@@ -1,7 +1,7 @@
 {
   "name": "htransferps5",
   "productName": "HTransferPS5",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A local PS5 save backup companion for desktop and MCP clients.",
   "license": "GPL-3.0-only",
   "author": "HTransferPS5 contributors",
@@ -40,6 +40,22 @@
       "lib/**/*",
       "LICENSE",
       "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "scripts/prepare-garlictransfer-macos.sh",
+        "to": "scripts/prepare-garlictransfer-macos.sh"
+      },
+      {
+        "from": "vendor/save-lab",
+        "to": "save-lab",
+        "filter": [
+          "*.py",
+          "*.json",
+          "*.md",
+          "LICENSE"
+        ]
+      }
     ],
     "mac": {
       "target": [

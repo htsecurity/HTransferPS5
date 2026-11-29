@@ -15,6 +15,8 @@
       <button type="button" data-page="home" data-icon="home" aria-current="page">Inicio</button>
       <button type="button" data-page="library" data-icon="layers">Biblioteca</button>
       <button type="button" data-page="transfer" data-icon="transfer">Transferencia</button>
+      <button type="button" data-page="editor" data-icon="folder">Editor de guardados</button>
+      <button type="button" data-page="discover" data-icon="search">Buscar guardados</button>
       <button type="button" data-page="mcp" data-icon="spark">Conectar IA</button>
     </nav>
     <p class="platform" id="platform">Aplicación de escritorio</p>
@@ -54,12 +56,57 @@
       </section>
       <section id="transfer" class="view" hidden>
         <div class="page-head"><div><h1>Transferencia</h1><p>Elige el sentido de la copia y sigue los pasos con tu consola.</p></div></div>
-        <div class="panel guide-status"><div><h2>GarlicTransfer</h2><p id="transfer-status"></p></div><div class="actions"><button type="button" class="secondary" id="recheck" data-action="refresh">Volver a comprobar</button><button type="button" class="primary" data-action="launch" data-icon="external">Abrir GarlicTransfer</button></div></div>
+        <div class="panel guide-status"><div><h2>GarlicTransfer</h2><p id="transfer-status"></p><p id="install-progress" role="status" hidden></p></div><div class="actions"><button type="button" class="secondary" id="recheck" data-action="refresh">Volver a comprobar</button><button type="button" class="primary" id="install-transfer" data-action="install-transfer" data-icon="download" hidden>Instalar GarlicTransfer</button><button type="button" class="primary" data-action="launch" data-icon="external">Abrir GarlicTransfer</button></div></div>
         <div class="panel guide"><div class="switch" aria-label="Sentido de la transferencia"><button type="button" data-mode="receive" aria-pressed="true" data-icon="laptop">Recibir de PS5</button><button type="button" data-mode="send" aria-pressed="false" data-icon="upload">Enviar a PS5</button></div>
           <ol id="receive-steps" class="steps"><li><strong>Abre GarlicTransfer.</strong> Busca tu consola en la misma red y selecciónala como destino OFW.</li><li><strong>Elige PS5 to PC.</strong> Abre la lista de guardados. Si la app lo solicita, confirma desde la consola.</li><li><strong>Descarga el juego o perfil.</strong> Al terminar, selecciona su carpeta en HTransferPS5 y crea una copia.</li></ol>
           <ol id="send-steps" class="steps" hidden><li><strong>Verifica y exporta una copia.</strong> Para un envío completo, conserva la carpeta de perfil y sus metadatos de transferencia.</li><li><strong>Abre PC to PS5 en GarlicTransfer.</strong> Selecciona la copia y la cuenta de destino. Conserva un respaldo actual antes de reemplazar datos de la consola.</li><li><strong>Confirma desde la PS5.</strong> Ve a Ajustes → Sistema → Software del sistema → Transferencia de datos. Elige GarlicTransfer y sigue las instrucciones.</li></ol>
           <button type="button" class="text-button" data-action="official" data-icon-end="external">Ver ayuda de PlayStation</button>
         </div>
+      </section>
+      <section id="editor" class="view" hidden>
+        <div class="page-head"><div><h1>Editor de guardados</h1><p>Inspecciona archivos locales y edita una copia descifrada de GTA VI.</p></div><button type="button" class="primary" data-action="select-save" data-icon="folder">Elegir archivo</button></div>
+        <section class="panel tool-panel" id="file-panel" hidden>
+          <h2 id="file-name"></h2><p id="file-summary"></p><p class="file-hash">SHA-256 <code id="file-sha"></code></p>
+          <pre id="file-preview" aria-label="Vista previa del archivo" hidden></pre>
+        </section>
+        <section class="panel tool-panel" id="story-panel" hidden>
+          <h2>Modo historia de GTA VI</h2>
+          <p id="engine-status" role="status"></p>
+          <div class="actions">
+            <button type="button" class="primary" id="install-engine" data-action="install-engine" data-icon="download" hidden>Preparar editor</button>
+            <button type="button" class="secondary" id="get-python" data-action="get-python" data-icon="external" hidden>Descargar Python</button>
+            <button type="button" class="secondary" id="recheck-engine" data-action="refresh-engine" hidden>Volver a comprobar</button>
+            <button type="button" class="secondary" id="inspect-story" data-action="inspect-story" hidden>Ver datos de la partida</button>
+          </div>
+          <div id="story-report" aria-live="polite"></div>
+          <form id="story-form" class="story-form" hidden>
+            <fieldset id="story-options">
+              <legend>Cambios para la copia</legend>
+              <label class="check-option"><input type="checkbox" name="unlockCheats">Desbloquear los 61 trucos</label>
+              <label class="check-option"><input type="checkbox" name="maxAttributes">Maximizar atributos de Jason y Lucía</label>
+              <label class="check-option"><input type="checkbox" name="fullArmour">Llenar el blindaje</label>
+              <div class="number-options">
+                <label>Salud (1–250)<input type="number" name="health" min="1" max="250" step="any" placeholder="Valor actual"></label>
+                <label>Perfil de Jason<input type="number" name="jasonProfile" min="-100" max="0.25" step="any" placeholder="Valor actual"></label>
+                <label>Perfil de Lucía<input type="number" name="luciaProfile" min="-100" max="0.25" step="any" placeholder="Valor actual"></label>
+              </div>
+              <p>El perfil admite de −100 a 0,25. Usa 0 para el perfil limpio y comprueba el nombre del estado en el juego.</p>
+              <button type="submit" class="primary">Guardar una copia editada</button>
+            </fieldset>
+          </form>
+        </section>
+      </section>
+      <section id="discover" class="view" hidden>
+        <div class="page-head"><div><h1>Buscar guardados</h1><p>Encuentra proyectos públicos de guardados de PS5 por título del juego.</p></div></div>
+        <section class="panel tool-panel">
+          <form id="discover-form" class="discover-form">
+            <label class="search"><span data-icon="search"></span><input id="game-title" type="search" required maxlength="96" aria-label="Título del juego" placeholder="Título del juego"></label>
+            <div class="actions"><button type="submit" class="primary">Buscar en GitHub</button><button type="button" class="secondary" data-action="search-web" data-icon="external">Buscar en la web</button></div>
+          </form>
+          <p>La consulta envía el título del juego. Comprueba la procedencia y la compatibilidad antes de usar un guardado.</p>
+          <p id="discover-status" role="status" hidden></p>
+          <div id="discover-results" class="search-results"></div>
+        </section>
       </section>
       <section id="mcp" class="view" hidden>
         <div class="page-head"><div><h1>Conectar IA</h1><p>Consulta y verifica tu biblioteca desde un cliente MCP local.</p></div></div>

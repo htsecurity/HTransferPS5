@@ -1,7 +1,45 @@
 import { displayLanguage, localizeMarkup, translate } from './localization.mjs';
 
 const bridge = window.htransfer;
-const pageNames = { home: 'Inicio', library: 'Biblioteca', transfer: 'Transferencia', mcp: 'Conectar IA' };
+const pageNames = {
+    home: 'Inicio', library: 'Biblioteca', transfer: 'Transferencia',
+    editor: 'Editor de guardados', discover: 'Buscar guardados', mcp: 'Conectar IA',
+};
+const progressLabels = {
+    checking: 'Comprobando la instalación…', downloading: 'Descargando GarlicTransfer…',
+    verifying: 'Verificando la descarga…', preparing: 'Preparando el acceso a la red local…',
+    installing: 'Instalando GarlicTransfer…',
+};
+const fileKinds = { jsav: 'Guardado descifrado (JSAV)', zip: 'Archivo ZIP', json: 'Documento JSON', binary: 'Archivo binario' };
+const featureErrors = {
+    INVALID_FILE: 'No se pudo leer el archivo seleccionado.',
+    FILE_TOO_LARGE: 'El archivo supera el límite de 128 MB.',
+    FILE_CHANGED: 'El contenido cambió. Vuelve a seleccionar el archivo antes de editarlo.',
+    STORY_REQUIRED: 'Selecciona un guardado descifrado de GTA VI.',
+    UNSUPPORTED_SAVE: 'Selecciona un guardado descifrado de GTA VI.',
+    EDITOR_FAILED: 'No se pudo procesar el guardado. Comprueba que es un archivo válido del modo historia de GTA VI.',
+    EDITOR_UNAVAILABLE: 'No se pudo encontrar el editor incluido.',
+    PYTHON_UNAVAILABLE: 'Instala Python 3.10 o posterior para abrir guardados de GTA VI.',
+    INVALID_ENGINE: 'Prepara el editor para descargar y verificar el motor Save Garage.',
+    ENGINE_DOWNLOAD_FAILED: 'No se pudo descargar el motor Save Garage. Revisa la conexión y vuelve a intentarlo.',
+    ENGINE_HASH_MISMATCH: 'La descarga del motor no coincide con la versión verificada.',
+    ENGINE_CACHE_CONFLICT: 'No se pudo actualizar la carpeta local del motor.',
+    INVALID_ENGINE_MANIFEST: 'No se pudo verificar la información del motor incluido.',
+    INVALID_CHANGES: 'Revisa los valores que quieres cambiar.',
+    NO_CHANGES: 'Elige al menos un cambio para guardar la copia.',
+    OUTPUT_EXISTS: 'Elige un nombre nuevo. Ya existe un archivo con ese nombre.',
+    INVALID_DESTINATION: 'Elige una carpeta local que permita crear la copia.',
+    DOWNLOAD_FAILED: 'No se pudo descargar y verificar el instalador oficial de GarlicTransfer.',
+    INSTALL_FAILED: 'No se pudo instalar GarlicTransfer. Consulta las descargas oficiales.',
+    INSTALL_CONFLICT: 'Otra aplicación ocupa la ubicación de GarlicTransfer.',
+    UNSUPPORTED_PLATFORM: 'La instalación automática de GarlicTransfer requiere macOS.',
+    INVALID_SEARCH_QUERY: 'Introduce el título del juego con un máximo de 96 caracteres.',
+    SEARCH_RATE_LIMIT: 'GitHub limitó las búsquedas. Espera un momento y vuelve a intentarlo.',
+    SEARCH_TIMEOUT: 'La búsqueda en GitHub tardó demasiado.',
+    SEARCH_UNAVAILABLE: 'La búsqueda en GitHub no está disponible en este momento.',
+    SEARCH_INVALID_RESPONSE: 'GitHub devolvió una respuesta que no se pudo leer.',
+    SEARCH_RESPONSE_TOO_LARGE: 'GitHub devolvió una respuesta demasiado grande.',
+};
 const iconPaths = {
     home: '<path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>',
     layers: '<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
@@ -31,6 +69,13 @@ const statuses = new Map();
 const pending = new Set();
 let backups = [];
 let desktopInfo = null;
+let transferStage;
+let saveFile;
+let storyReport;
+let engine;
+let preparingEngine = false;
+let saveSearch;
+let searchingSaves = false;
 let page = 'home';
 let noticeTimeout;
 
@@ -165,6 +210,8 @@ function drawConnection() {
     const isMac = platform === 'darwin';
     node('platform').textContent = isMac ? 'macOS' : platform === 'win32' ? 'Windows' : 'Linux';
     node('connection').classList.toggle('connected', Boolean(transfer.installed && transfer.compatible));
+    node('install-transfer').hidden = !isMac || transfer.installed;
+    drawTransferProgress();
     node('connection-label').textContent = t(!isMac ? 'Transferencia manual' : transfer.compatible ? 'GarlicTransfer disponible' : 'Revisar GarlicTransfer');
     node('transfer-status').textContent = t(!isMac ? 'Abre GarlicTransfer por separado para recibir o enviar guardados desde este equipo.'
         : !transfer.installed ? 'Instala GarlicTransfer para recibir o enviar archivos desde la consola.'
@@ -172,10 +219,105 @@ function drawConnection() {
         : transfer.localNetworkUsage ? 'Versión {version}. El paquete declara el uso de la red local.'
         : 'Versión {version}. El paquete no declara el uso de la red local. Si la consola no aparece, revisa el permiso en Ajustes del Sistema.', { version: transfer.version });
     for (const button of document.querySelectorAll('[data-action="launch"]')) {
-        button.replaceChildren(icon('external'), document.createTextNode(t(transfer.compatible ? 'Abrir GarlicTransfer' : 'Ver GarlicTransfer')));
+        const label = transfer.compatible ? 'Abrir GarlicTransfer'
+            : isMac && !transfer.installed && button.closest('#home') ? 'Configurar GarlicTransfer'
+            : 'Ver GarlicTransfer';
+        button.replaceChildren(icon('external'), document.createTextNode(t(label)));
     }
     const receiveCopy = document.querySelector('[data-page="transfer"][data-mode="receive"] small');
     receiveCopy.textContent = t(isMac ? 'Descarga tus guardados al Mac con GarlicTransfer.' : 'Descarga tus guardados con GarlicTransfer.');
+}
+
+function drawTransferProgress() {
+    const progress = node('install-progress');
+    progress.hidden = !Object.hasOwn(progressLabels, transferStage);
+    progress.textContent = progress.hidden ? '' : t(progressLabels[transferStage]);
+}
+
+function drawEditor() {
+    node('file-panel').hidden = !saveFile;
+    const story = saveFile?.kind === 'jsav';
+    node('story-panel').hidden = !story;
+    if (!saveFile) return;
+    node('file-name').textContent = saveFile.name;
+    node('file-summary').textContent = `${t(fileKinds[saveFile.kind])} · ${prettyBytes(saveFile.bytes)}`;
+    node('file-sha').textContent = saveFile.sha256;
+    const preview = node('file-preview');
+    preview.hidden = !saveFile.preview;
+    preview.textContent = saveFile.preview ?? '';
+    if (!story) return;
+    const status = preparingEngine ? 'Descargando y verificando el motor Save Garage…'
+        : !engine ? 'Comprobando el editor…'
+        : !engine.python ? 'Instala Python 3.10 o posterior para abrir guardados de GTA VI.'
+        : !engine.installed ? 'Prepara el editor para descargar y verificar el motor Save Garage.'
+        : 'Editor preparado. Abre el guardado para ver sus datos y editar una copia.';
+    node('engine-status').textContent = t(status);
+    node('install-engine').hidden = !engine?.python || engine.installed;
+    node('get-python').hidden = !engine || Boolean(engine.python);
+    node('recheck-engine').hidden = preparingEngine || Boolean(engine?.python);
+    node('inspect-story').hidden = !engine?.installed || !engine.python || Boolean(storyReport);
+    node('story-form').hidden = !storyReport;
+    drawStory();
+}
+
+function drawStory() {
+    const target = node('story-report');
+    target.replaceChildren();
+    if (!storyReport) return;
+    const { cheats, players, capacities, levels, world } = storyReport;
+    const decimal = new Intl.NumberFormat(language, { maximumFractionDigits: 4 });
+    const facts = textElement('div', 'story-facts', '');
+    facts.append(textElement('p', '', t('{unlocked} de {known} trucos desbloqueados', cheats)));
+    for (const [key, label] of [['jason', 'Perfil de Jason'], ['lucia', 'Perfil de Lucía']]) {
+        if (Number.isFinite(players[key]?.profile)) {
+            facts.append(textElement('p', '', `${t(label)} · ${decimal.format(players[key].profile)}`));
+        }
+    }
+    const cheatList = textElement('ul', 'cheat-rows', '');
+    for (const cheat of cheats.entries ?? []) {
+        const state = t(cheat.unlocked ? 'Desbloqueado' : 'Bloqueado');
+        const row = textElement('li', '', '');
+        row.append(textElement('span', '', cheat.name), textElement('small', '', state));
+        cheatList.append(row);
+    }
+    const cheatDetails = textElement('details', '', '');
+    cheatDetails.append(textElement('summary', '', t('Lista de trucos')), cheatList);
+    const statDetails = textElement('details', '', '');
+    statDetails.append(textElement('summary', '', t('Atributos y datos de la partida')),
+        textElement('pre', '', JSON.stringify({ players, capacities, levels, world }, null, 2)));
+    target.append(facts, cheatDetails, statDetails);
+}
+
+async function refreshEditor() {
+    engine = await bridge.engineStatus();
+    drawEditor();
+}
+
+function drawSaveSearch() {
+    const status = node('discover-status');
+    const target = node('discover-results');
+    status.hidden = !searchingSaves && !saveSearch;
+    status.textContent = t(searchingSaves ? 'Buscando en GitHub…'
+        : saveSearch?.incomplete ? 'GitHub devolvió resultados parciales.'
+        : saveSearch?.items.length === 1 ? '1 proyecto encontrado'
+        : saveSearch?.items.length ? '{count} proyectos encontrados' : 'No se encontraron proyectos.',
+    { count: saveSearch?.items.length });
+    target.replaceChildren();
+    if (searchingSaves || !saveSearch) return;
+    for (const item of saveSearch.items) {
+        const row = textElement('article', 'search-result', '');
+        const copy = textElement('div', 'result-copy', '');
+        copy.append(textElement('h3', '', item.repo));
+        if (item.description) copy.append(textElement('p', '', item.description));
+        copy.append(textElement('small', '', t('{count} estrellas en GitHub', { count: item.stars })));
+        const links = textElement('div', 'actions', '');
+        links.append(
+            actionButton(t('Repositorio'), 'external', 'secondary compact', 'open-repository', item.repo),
+            actionButton(t('Versiones'), 'download', 'secondary compact', 'open-releases', item.repo),
+        );
+        row.append(copy, links);
+        target.append(row);
+    }
 }
 
 async function verify(id) {
@@ -198,12 +340,56 @@ async function verify(id) {
 const actions = {
     create: () => { form.reset(); dialog.showModal(); },
     'close-dialog': () => dialog.close(),
-    launch: async () => {
+    launch: async button => {
+        if (desktopInfo?.platform === 'darwin' && !desktopInfo.transfer.installed && button.closest('#home')) {
+            showPage('transfer');
+            return;
+        }
         if (!desktopInfo?.transfer.compatible) return bridge.link('garlic');
         const result = await bridge.launch();
         if (result.opened) notice(t('GarlicTransfer se ha abierto.'));
         else notice(t('No se pudo abrir GarlicTransfer.'), true);
     },
+    'install-transfer': async () => {
+        try {
+            await bridge.installTransfer();
+            notice(t('GarlicTransfer está instalado. Ábrelo para autorizar la red local cuando macOS lo solicite.'));
+        } finally {
+            transferStage = undefined;
+            drawTransferProgress();
+            await refreshConnection();
+        }
+    },
+    'select-save': async () => {
+        const picked = await bridge.selectSave(language);
+        if (!picked) return;
+        saveFile = picked;
+        storyReport = undefined;
+        node('story-form').reset();
+        drawEditor();
+        if (picked.kind === 'jsav') await refreshEditor();
+    },
+    'refresh-engine': refreshEditor,
+    'get-python': () => bridge.link('python'),
+    'install-engine': async () => {
+        preparingEngine = true;
+        drawEditor();
+        try { await bridge.installEngine(); }
+        finally { preparingEngine = false; await refreshEditor(); }
+    },
+    'inspect-story': async () => {
+        const currentFile = saveFile;
+        const report = await bridge.inspectStory(language);
+        if (saveFile !== currentFile) return;
+        storyReport = report;
+        drawEditor();
+    },
+    'search-web': () => {
+        const title = node('game-title');
+        if (title.reportValidity()) return bridge.openSaveSource('web', title.value.trim());
+    },
+    'open-repository': button => bridge.openSaveSource('repo', button.dataset.id),
+    'open-releases': button => bridge.openSaveSource('releases', button.dataset.id),
     verify: button => verify(button.dataset.id),
     export: async button => {
         const result = await bridge.export(button.dataset.id, language);
@@ -217,7 +403,7 @@ const actions = {
 
 function reportError(error) {
     const message = error?.message?.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') ?? 'Vuelve a intentarlo.';
-    notice(t(message), true);
+    notice(t(/^\w+$/.test(message) ? featureErrors[message] ?? 'Vuelve a intentarlo.' : message), true);
 }
 
 async function drawLanguage() {
@@ -228,6 +414,8 @@ async function drawLanguage() {
     node('notice').hidden = true;
     drawConnection();
     renderBackups();
+    drawEditor();
+    drawSaveSearch();
     if (bridge) {
         const selected = language;
         const config = await bridge.mcp(selected);
@@ -266,8 +454,47 @@ form.addEventListener('submit', async event => {
     } catch (error) { reportError(error); }
 });
 
+node('discover-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (searchingSaves) return;
+    searchingSaves = true;
+    saveSearch = undefined;
+    const button = event.currentTarget.querySelector('[type="submit"]');
+    button.disabled = true;
+    drawSaveSearch();
+    try { saveSearch = await bridge.searchSaves(node('game-title').value.trim()); }
+    catch (error) { reportError(error); }
+    finally {
+        searchingSaves = false;
+        button.disabled = false;
+        drawSaveSearch();
+    }
+});
+
+node('story-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const changes = {};
+    for (const key of ['unlockCheats', 'maxAttributes', 'fullArmour']) {
+        if (data.has(key)) changes[key] = true;
+    }
+    for (const key of ['health', 'jasonProfile', 'luciaProfile']) {
+        const value = data.get(key);
+        if (value !== '') changes[key] = Number(value);
+    }
+    if (!Object.keys(changes).length) { reportError(new Error('NO_CHANGES')); return; }
+    const options = node('story-options');
+    options.disabled = true;
+    try {
+        const result = await bridge.editStory(changes, language);
+        if (result) notice(t(result.changed ? 'Copia editada guardada en {name}.' : '{name} ya tenía los valores solicitados. Se guardó una copia.', result));
+    } catch (error) { reportError(error); }
+    finally { options.disabled = false; }
+});
+
 drawLanguage().catch(reportError);
 if (bridge) {
+    bridge.onTransferProgress(stage => { transferStage = stage; drawTransferProgress(); });
     for (const operation of [refreshBackups(), refreshConnection()]) {
         operation.catch(reportError);
     }

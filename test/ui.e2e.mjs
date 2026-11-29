@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
@@ -9,9 +9,12 @@ const root = await mkdtemp(join(tmpdir(), 'htransfer-ui-'));
 const source = join(root, 'synthetic');
 const destination = join(root, 'export');
 const library = join(root, 'library');
+const mockSave = join(root, 'example.json');
+const mockData = JSON.stringify({ progress: 100 });
 await mkdir(source);
 await mkdir(destination);
 await writeFile(join(source, 'sdimg_DEMO'), 'Synthetic test fixture, not a game save.');
+await writeFile(mockSave, mockData);
 
 let desktop;
 try {
@@ -68,6 +71,37 @@ try {
     assert.equal(englishConfig.mcpServers.htransferps5.env.HTRANSFER_LANGUAGE, 'en');
     await page.getByRole('button', { name: 'Transfer', exact: true }).click();
     await page.getByText('Confirm on your PS5.', { exact: true }).waitFor();
+    await desktop.evaluate(({ dialog }, file) => {
+        dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
+    }, mockSave);
+    await page.getByRole('button', { name: 'Save editor', exact: true }).click();
+    await page.getByRole('button', { name: 'Choose file' }).click();
+    await page.getByText(mockData, { exact: true }).waitFor();
+    await page.getByText('JSON document', { exact: false }).waitFor();
+    assert.equal(await page.locator('#story-panel').isVisible(), false);
+    assert.equal(await readFile(mockSave, 'utf8'), mockData);
+    await language.selectOption('es');
+    await page.getByText('Documento JSON', { exact: false }).waitFor();
+    await language.selectOption('en');
+    await desktop.evaluate(() => {
+        const actualFetch = globalThis.fetch;
+        globalThis.fetch = (url, options) => {
+            if (new URL(url).hostname !== 'api.github.com') return actualFetch(url, options);
+            const item = { private: false, full_name: 'example/ps5-story-saves', description: '<strong>Plain text</strong>', stargazers_count: 3 };
+            return Promise.resolve(Response.json({ items: [item], incomplete_results: false }));
+        };
+    });
+    await page.getByRole('button', { name: 'Find saves', exact: true }).click();
+    await page.getByRole('searchbox', { name: 'Game title' }).fill('GTA VI');
+    await page.getByRole('button', { name: 'Search GitHub', exact: true }).click();
+    try {
+        await page.getByRole('heading', { name: 'example/ps5-story-saves', exact: true }).waitFor({ timeout: 10000 });
+    } catch (error) {
+        const status = await page.locator('#discover-status').textContent();
+        const notice = await page.locator('#notice').textContent();
+        throw new Error(`Save search failed: ${status} | ${notice} | ${errors.join(' / ')}`, { cause: error });
+    }
+    await page.getByText('<strong>Plain text</strong>', { exact: true }).waitFor();
     await page.reload();
     await page.getByRole('heading', { name: 'Back up your PS5 saves.' }).waitFor();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
@@ -87,7 +121,7 @@ try {
         await page.screenshot({ path: join(process.env.HTRANSFER_QA, 'narrow.png') });
     }
     assert.deepEqual(errors, []);
-    console.log('Electron smoke passed: create, verify, export, search, restore guide, MCP clipboard, language switching and persistence, narrow layout.');
+    console.log('Electron smoke passed: backups, restore guide, MCP, bilingual file preview, public save search, language persistence, and narrow layout.');
 } finally {
     await desktop?.close();
     await setTimeout(100);
