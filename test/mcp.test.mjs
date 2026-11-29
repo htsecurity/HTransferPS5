@@ -62,3 +62,22 @@ test('the stdio MCP exposes only read-only summaries and verification counts', a
   const withPath = await client.callTool({ name: 'verify_backup', arguments: { id: backup.id, path: source } });
   assert.equal(withPath.isError, true);
 });
+
+test('the MCP can present tool descriptions and lookup errors in Spanish', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'htransfer-mcp-es-'));
+  const client = new Client({ name: 'htransfer-test-es', version: '1.0.0' });
+  t.after(async () => {
+    await client.close();
+    await rm(root, { recursive: true, force: true });
+  });
+  await client.connect(new StdioClientTransport({
+    command: process.execPath,
+    args: [fileURLToPath(new URL('../mcp/server.mjs', import.meta.url))],
+    env: { HTRANSFER_LIBRARY_ROOT: root, HTRANSFER_LANGUAGE: 'es' },
+  }));
+  const { tools } = await client.listTools();
+  assert.equal(tools.find(tool => tool.name === 'list_backups').title, 'Listar copias locales');
+  const missing = await client.callTool({ name: 'get_backup', arguments: { id: '9b708f8a-2e2e-4656-b0a1-1482e076610c' } });
+  assert.equal(missing.isError, true);
+  assert.equal(missing.content[0].text, 'No se encontró la copia.');
+});

@@ -1,3 +1,5 @@
+import { displayLanguage, localizeMarkup, translate } from './localization.mjs';
+
 const bridge = window.htransfer;
 const pageNames = { home: 'Inicio', library: 'Biblioteca', transfer: 'Transferencia', mcp: 'Conectar IA' };
 const iconPaths = {
@@ -20,10 +22,15 @@ const iconPaths = {
 const node = id => document.getElementById(id);
 const dialog = node('create-dialog');
 const form = node('create-form');
+const languageSelect = node('language');
+const drawStaticText = localizeMarkup(document.body);
+const savedLanguage = localStorage.getItem('htransfer-language');
+let language = displayLanguage(savedLanguage ?? navigator.language);
+const t = (message, values) => translate(language, message, values);
 const statuses = new Map();
 const pending = new Set();
 let backups = [];
-let transfer = null;
+let desktopInfo = null;
 let page = 'home';
 let noticeTimeout;
 
@@ -64,7 +71,7 @@ function showPage(name, mode) {
         if (button.dataset.page === name) button.setAttribute('aria-current', 'page');
         else button.removeAttribute('aria-current');
     }
-    node('page-name').textContent = pageNames[name];
+    node('page-name').textContent = t(pageNames[name]);
     if (mode) setMode(mode);
     window.scrollTo(0, 0);
 }
@@ -80,7 +87,7 @@ function notice(text, isError = false) {
 
 function prettyBytes(bytes) {
     if (bytes < 1024) return `${bytes} B`;
-    return new Intl.NumberFormat('es', { maximumFractionDigits: 1, style: 'unit', unit: bytes >= 1024 ** 2 ? 'megabyte' : 'kilobyte', unitDisplay: 'short' })
+    return new Intl.NumberFormat(language, { maximumFractionDigits: 1, style: 'unit', unit: bytes >= 1024 ** 2 ? 'megabyte' : 'kilobyte', unitDisplay: 'short' })
         .format(bytes / (bytes >= 1024 ** 2 ? 1024 ** 2 : 1024));
 }
 
@@ -108,18 +115,18 @@ function backupRow(backup) {
     graphic.append(icon('folder'));
     const copy = textElement('div', 'backup-copy', '');
     const when = new Date(backup.createdAt);
-    const date = Number.isFinite(+when) ? new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short' }).format(when) : 'Fecha desconocida';
-    const count = `${backup.fileCount} ${backup.fileCount === 1 ? 'archivo' : 'archivos'}`;
+    const date = Number.isFinite(+when) ? new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(when) : t('Fecha desconocida');
+    const count = t(backup.fileCount === 1 ? '{count} archivo' : '{count} archivos', { count: backup.fileCount });
     copy.append(textElement('h3', '', backup.name), textElement('p', '', `${date} · ${count} · ${prettyBytes(backup.bytes)}`));
     if (backup.note && page === 'library') copy.append(textElement('p', 'note', backup.note));
-    if (check === 'ok') copy.append(textElement('p', 'result-good', 'Integridad verificada'));
-    if (check === 'bad') copy.append(textElement('p', 'result-bad', 'Hay archivos con cambios'));
+    if (check === 'ok') copy.append(textElement('p', 'result-good', t('Integridad verificada')));
+    if (check === 'bad') copy.append(textElement('p', 'result-bad', t('Hay archivos con cambios')));
     const actions = textElement('div', 'row-actions', '');
-    const verify = actionButton(pending.has(backup.id) ? 'Comprobando…' : 'Verificar', 'shield', 'primary compact', 'verify', backup.id);
+    const verify = actionButton(t(pending.has(backup.id) ? 'Comprobando…' : 'Verificar'), 'shield', 'primary compact', 'verify', backup.id);
     verify.disabled = pending.has(backup.id);
-    const exportButton = actionButton('Exportar', 'download', 'secondary compact optional-label', 'export', backup.id);
-    exportButton.title = 'Exportar copia';
-    exportButton.setAttribute('aria-label', `Exportar ${backup.name}`);
+    const exportButton = actionButton(t('Exportar'), 'download', 'secondary compact optional-label', 'export', backup.id);
+    exportButton.title = t('Exportar copia');
+    exportButton.setAttribute('aria-label', t('Exportar {name}', { name: backup.name }));
     actions.append(verify, exportButton);
     row.append(graphic, copy, actions);
     return row;
@@ -129,17 +136,17 @@ function emptyList(text) {
     const holder = textElement('div', 'empty', '');
     const art = textElement('span', '', '');
     art.append(icon('folder'));
-    holder.append(art, textElement('strong', '', text));
-    if (!backups.length) holder.append(textElement('p', '', 'Crea tu primera copia desde una carpeta de GarlicTransfer.'), actionButton('Crear copia', 'database', 'secondary compact', 'create'));
+    holder.append(art, textElement('strong', '', t(text)));
+    if (!backups.length) holder.append(textElement('p', '', t('Crea tu primera copia desde una carpeta de GarlicTransfer.')), actionButton(t('Crear copia'), 'database', 'secondary compact', 'create'));
     return holder;
 }
 
 function renderBackups() {
-    const query = node('search').value.toLocaleLowerCase('es').trim();
-    const visible = backups.filter(b => b.name.toLocaleLowerCase('es').includes(query));
+    const query = node('search').value.toLocaleLowerCase(language).trim();
+    const visible = backups.filter(b => b.name.toLocaleLowerCase(language).includes(query));
     node('recent-list').replaceChildren(...(backups.length ? backups.slice(0, 3).map(backupRow) : [emptyList('Aún no hay copias')]));
     node('library-list').replaceChildren(...(visible.length ? visible.map(backupRow) : [emptyList(query ? 'No hay resultados' : 'Aún no hay copias')]));
-    node('library-count').textContent = `${visible.length} ${visible.length === 1 ? 'copia' : 'copias'}`;
+    node('library-count').textContent = t(visible.length === 1 ? '{count} copia' : '{count} copias', { count: visible.length });
 }
 
 async function refreshBackups() {
@@ -148,22 +155,27 @@ async function refreshBackups() {
 }
 
 async function refreshConnection() {
-    const info = await bridge.info();
-    transfer = info.transfer;
-    const isMac = info.platform === 'darwin';
-    node('platform').textContent = isMac ? 'macOS' : info.platform === 'win32' ? 'Windows' : 'Linux';
+    desktopInfo = await bridge.info();
+    drawConnection();
+}
+
+function drawConnection() {
+    if (!desktopInfo) return;
+    const { platform, transfer } = desktopInfo;
+    const isMac = platform === 'darwin';
+    node('platform').textContent = isMac ? 'macOS' : platform === 'win32' ? 'Windows' : 'Linux';
     node('connection').classList.toggle('connected', Boolean(transfer.installed && transfer.compatible));
-    node('connection-label').textContent = !isMac ? 'Transferencia manual' : transfer.compatible ? 'GarlicTransfer disponible' : 'Revisar GarlicTransfer';
-    node('transfer-status').textContent = !isMac ? 'Abre GarlicTransfer por separado para recibir o enviar guardados desde este equipo.'
+    node('connection-label').textContent = t(!isMac ? 'Transferencia manual' : transfer.compatible ? 'GarlicTransfer disponible' : 'Revisar GarlicTransfer');
+    node('transfer-status').textContent = t(!isMac ? 'Abre GarlicTransfer por separado para recibir o enviar guardados desde este equipo.'
         : !transfer.installed ? 'Instala GarlicTransfer para recibir o enviar archivos desde la consola.'
         : !transfer.compatible ? 'Se encontró una aplicación que no se pudo verificar. Consulta las descargas oficiales.'
-        : transfer.localNetworkUsage ? `Versión ${transfer.version}. El paquete declara el uso de la red local.`
-        : `Versión ${transfer.version}. El paquete no declara el uso de la red local. Si la consola no aparece, revisa el permiso en Ajustes del Sistema.`;
+        : transfer.localNetworkUsage ? 'Versión {version}. El paquete declara el uso de la red local.'
+        : 'Versión {version}. El paquete no declara el uso de la red local. Si la consola no aparece, revisa el permiso en Ajustes del Sistema.', { version: transfer.version });
     for (const button of document.querySelectorAll('[data-action="launch"]')) {
-        button.replaceChildren(icon('external'), document.createTextNode(transfer.compatible ? 'Abrir GarlicTransfer' : 'Ver GarlicTransfer'));
+        button.replaceChildren(icon('external'), document.createTextNode(t(transfer.compatible ? 'Abrir GarlicTransfer' : 'Ver GarlicTransfer')));
     }
     const receiveCopy = document.querySelector('[data-page="transfer"][data-mode="receive"] small');
-    receiveCopy.textContent = isMac ? 'Descarga tus guardados al Mac con GarlicTransfer.' : 'Descarga tus guardados con GarlicTransfer.';
+    receiveCopy.textContent = t(isMac ? 'Descarga tus guardados al Mac con GarlicTransfer.' : 'Descarga tus guardados con GarlicTransfer.');
 }
 
 async function verify(id) {
@@ -173,8 +185,10 @@ async function verify(id) {
     try {
         const result = await bridge.verify(id);
         statuses.set(id, result.ok ? 'ok' : 'bad');
-        notice(result.ok ? `${result.checked} ${result.checked === 1 ? 'archivo verificado' : 'archivos verificados'}.`
-            : `${result.missing.length} ausentes, ${result.changed.length} modificados y ${result.unexpected.length} adicionales.`, !result.ok);
+        notice(result.ok ? t(result.checked === 1 ? '{count} archivo verificado.' : '{count} archivos verificados.', { count: result.checked })
+            : t('{missing} ausentes, {changed} modificados y {unexpected} adicionales.', {
+                missing: result.missing.length, changed: result.changed.length, unexpected: result.unexpected.length,
+            }), !result.ok);
     } finally {
         pending.delete(id);
         renderBackups();
@@ -185,26 +199,47 @@ const actions = {
     create: () => { form.reset(); dialog.showModal(); },
     'close-dialog': () => dialog.close(),
     launch: async () => {
-        if (!transfer?.compatible) return bridge.link('garlic');
+        if (!desktopInfo?.transfer.compatible) return bridge.link('garlic');
         const result = await bridge.launch();
-        if (result.opened) notice('GarlicTransfer se ha abierto.');
-        else notice('No se pudo abrir GarlicTransfer.', true);
+        if (result.opened) notice(t('GarlicTransfer se ha abierto.'));
+        else notice(t('No se pudo abrir GarlicTransfer.'), true);
     },
     verify: button => verify(button.dataset.id),
     export: async button => {
-        const result = await bridge.export(button.dataset.id);
-        if (result) notice('Copia exportada a la carpeta elegida.');
+        const result = await bridge.export(button.dataset.id, language);
+        if (result) notice(t('Copia exportada a la carpeta elegida.'));
     },
     refresh: refreshConnection,
-    official: () => bridge.link('sony'),
-    'mcp-docs': () => bridge.link('mcp'),
-    'copy-config': async () => { await bridge.copyMcp(); notice('Configuración copiada.'); },
+    official: () => bridge.link(language === 'en' ? 'sony-en' : 'sony'),
+    'mcp-docs': () => bridge.link(language === 'en' ? 'mcp-en' : 'mcp'),
+    'copy-config': async () => { await bridge.copyMcp(language); notice(t('Configuración copiada.')); },
 };
 
 function reportError(error) {
     const message = error?.message?.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') ?? 'Vuelve a intentarlo.';
-    notice(message, true);
+    notice(t(message), true);
 }
+
+async function drawLanguage() {
+    document.documentElement.lang = language;
+    languageSelect.value = language;
+    drawStaticText(language);
+    node('page-name').textContent = t(pageNames[page]);
+    node('notice').hidden = true;
+    drawConnection();
+    renderBackups();
+    if (bridge) {
+        const selected = language;
+        const config = await bridge.mcp(selected);
+        if (language === selected) node('config').textContent = config;
+    }
+}
+
+languageSelect.addEventListener('change', () => {
+    language = displayLanguage(languageSelect.value);
+    localStorage.setItem('htransfer-language', language);
+    drawLanguage().catch(reportError);
+});
 
 node('search').addEventListener('input', renderBackups);
 document.addEventListener('click', async event => {
@@ -226,14 +261,14 @@ form.addEventListener('submit', async event => {
     if (!name) { form.elements.name.focus(); return; }
     dialog.close();
     try {
-        const backup = await bridge.create(name, note);
-        if (backup) { await refreshBackups(); notice('Copia guardada en la biblioteca.'); }
+        const backup = await bridge.create(name, note, language);
+        if (backup) { await refreshBackups(); notice(t('Copia guardada en la biblioteca.')); }
     } catch (error) { reportError(error); }
 });
 
-renderBackups();
+drawLanguage().catch(reportError);
 if (bridge) {
-    for (const operation of [refreshBackups(), refreshConnection(), bridge.mcp().then(value => { node('config').textContent = value; })]) {
+    for (const operation of [refreshBackups(), refreshConnection()]) {
         operation.catch(reportError);
     }
-} else notice('Abre HTransferPS5 como aplicación de escritorio.', true);
+} else notice(t('Abre HTransferPS5 como aplicación de escritorio.'), true);

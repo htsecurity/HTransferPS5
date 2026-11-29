@@ -1,10 +1,12 @@
 # HTransferPS5
 
+**Español** · [English](README.md)
+
 ![HTransferPS5](assets/cover.webp)
 
-Aplicación independiente para macOS, Windows y Linux que organiza tus propias partidas guardadas de PS5 en una biblioteca local. Importa archivos de guardado y sus metadatos compatibles, conserva versiones, comprueba su integridad mediante SHA-256 y exporta una copia de trabajo. La interfaz está en español.
+Aplicación independiente para macOS, Windows y Linux que organiza tus propias partidas guardadas de PS5 en una biblioteca local. Importa archivos de guardado y sus metadatos compatibles, conserva versiones, comprueba su integridad mediante SHA-256 y exporta una copia de trabajo. Al abrir la aplicación por primera vez, la interfaz se muestra en español o inglés según el idioma del sistema. Puedes cambiarla con el selector de idioma y la aplicación recuerda tu elección.
 
-[Inicio rápido](#inicio-rápido) · [Quick start in English](#quick-start) · [MCP](docs/MCP.es.md) · [Solución de problemas](docs/TROUBLESHOOTING.es.md)
+[Inicio rápido](#inicio-rápido) · [MCP](docs/MCP.es.md) · [Solución de problemas](docs/TROUBLESHOOTING.es.md)
 
 ![Inicio de HTransferPS5 con una copia de demostración](docs/screenshots/desktop.webp)
 
@@ -55,13 +57,7 @@ HTransferPS5 guarda las copias en tu ordenador y funciona sin telemetría ni cue
 
 ## Quick start
 
-HTransferPS5 is an independent companion for your own PS5 saves on macOS, Windows, and Linux. Its Spanish-language interface keeps versioned local copies, verifies SHA-256 hashes, and exports a separate working copy.
-
-1. Download this repository’s source and install Node.js 22 or later. Run `npm ci` and `npm start` from the project folder.
-2. Import a completed local save folder containing `sdimg_*` files, give the backup a name, and verify the version. Export to a separate location when you need a working copy.
-3. For console transfers, install GarlicTransfer separately, use HTransferPS5’s checklists, and follow the instructions in your installed GarlicTransfer release. On macOS, use version 0.4.5 or later and review the installation and local-network usage description in HTransferPS5. On Windows and Linux, open GarlicTransfer manually. Before restoring, make a recoverable backup of any existing console progress. [GarlicTransfer releases](https://github.com/earthonion/GarlicTransfer/releases)
-
-See the [local read-only MCP setup](docs/MCP.es.md) or [troubleshooting guide](docs/TROUBLESHOOTING.es.md).
+[Quick start in English](README.md#quick-start)
 
 ## Desarrollo
 

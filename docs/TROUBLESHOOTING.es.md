@@ -1,5 +1,7 @@
 # Solución de problemas
 
+**Español** · [English](TROUBLESHOOTING.md) · [HTransferPS5](../README.es.md)
+
 ## No aparece la PS5 en GarlicTransfer
 
 1. Confirma que tu ordenador y la PS5 están encendidos y conectados a la misma red local. Una red de invitados puede aislar los dispositivos entre sí.

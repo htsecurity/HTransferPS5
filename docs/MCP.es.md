@@ -1,5 +1,7 @@
 # Servidor MCP de solo lectura
 
+**Español** · [English](MCP.md) · [HTransferPS5](../README.es.md)
+
 El servidor permite a un cliente MCP consultar las versiones que ya has importado en tu biblioteca de HTransferPS5 y comprobar su integridad. El cliente ejecuta un proceso local y se comunica por entrada y salida estándar (`stdio`). [Especificación de transporte MCP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
 
 ## Configuración
@@ -12,7 +14,8 @@ El servidor permite a un cliente MCP consultar las versiones que ya has importad
      "mcpServers": {
        "htransferps5": {
          "command": "/ruta/absoluta/a/node",
-         "args": ["/ruta/absoluta/a/HTransferPS5/mcp/server.mjs"]
+         "args": ["/ruta/absoluta/a/HTransferPS5/mcp/server.mjs"],
+         "env": { "HTRANSFER_LANGUAGE": "es" }
        }
      }
    }
@@ -20,7 +23,9 @@ El servidor permite a un cliente MCP consultar las versiones que ya has importad
 
 3. Reinicia el cliente y llama a `list_backups`. Puedes cerrar la aplicación de escritorio mientras consultas la biblioteca.
 
-En Windows, escapa cada barra inversa en JSON, como en `"C:\\Program Files\\nodejs\\node.exe"`. Si usas una biblioteca en otra ubicación, añade `"env": { "HTRANSFER_LIBRARY_ROOT": "/ruta/absoluta/a/la/biblioteca" }` al bloque del servidor. Apunta a la carpeta de la biblioteca que usa la aplicación.
+En Windows, escapa cada barra inversa en JSON, como en `"C:\\Program Files\\nodejs\\node.exe"`. Si usas una biblioteca en otra ubicación, añade `HTRANSFER_LIBRARY_ROOT` con la ruta absoluta de la biblioteca a `env`. Apunta a la carpeta de la biblioteca que usa la aplicación.
+
+`HTRANSFER_LANGUAGE` cambia el idioma de los títulos, descripciones y mensajes del servidor. Usa `es` para español o `en` para inglés. Al copiar la configuración desde HTransferPS5 se indica el idioma activo.
 
 | Sistema | Biblioteca predeterminada |
 | --- | --- |

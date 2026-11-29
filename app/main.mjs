@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BackupLibrary, defaultLibraryRoot } from '../lib/library.mjs';
 import { detectTransferApp, openTransferApp } from '../lib/transfer.mjs';
+import { translate } from './localization.mjs';
 
 const base = dirname(fileURLToPath(import.meta.url));
 const entry = join(base, 'index.html');
@@ -10,7 +11,9 @@ const library = new BackupLibrary(process.env.HTRANSFER_LIBRARY_ROOT || defaultL
 const links = {
     garlic: 'https://github.com/earthonion/GarlicTransfer/releases',
     mcp: 'https://github.com/htsecurity/HTransferPS5/blob/main/docs/MCP.es.md',
+    'mcp-en': 'https://github.com/htsecurity/HTransferPS5/blob/main/docs/MCP.md',
     sony: 'https://www.playstation.com/es-es/support/hardware/transfer-games-saved-data-ps4-ps5/',
+    'sony-en': 'https://www.playstation.com/en-us/support/hardware/transfer-games-saved-data-ps4-ps5/',
 };
 let window;
 
@@ -23,26 +26,33 @@ function handler(name, fn) {
     });
 }
 
-async function chooseDirectory() {
-    const selected = await dialog.showOpenDialog(window, { properties: ['openDirectory'] });
+async function chooseDirectory(language) {
+    const selected = await dialog.showOpenDialog(window, {
+        properties: ['openDirectory'], title: translate(language, 'Seleccionar carpeta'),
+        buttonLabel: translate(language, 'Seleccionar'),
+    });
     return selected.canceled ? null : selected.filePaths[0];
 }
 
-function configuration() {
-    const entry = app.isPackaged ? '/ruta/HTransferPS5/mcp/server.mjs' : join(base, '..', 'mcp', 'server.mjs');
-    return JSON.stringify({ mcpServers: { htransferps5: { command: 'node', args: [entry] } } }, null, 2);
+function configuration(language) {
+    const selected = language === 'es' ? 'es' : 'en';
+    const example = selected === 'es' ? 'ruta' : 'path';
+    const entry = app.isPackaged ? `/${example}/HTransferPS5/mcp/server.mjs` : join(base, '..', 'mcp', 'server.mjs');
+    return JSON.stringify({
+        mcpServers: { htransferps5: { command: 'node', args: [entry], env: { HTRANSFER_LANGUAGE: selected } } },
+    }, null, 2);
 }
 
 handler('app:info', async () => ({ platform: process.platform, transfer: await detectTransferApp() }));
 handler('backups:list', () => library.list());
-handler('backups:create', async input => {
+handler('backups:create', async (input, language) => {
     if (!input || typeof input.name !== 'string' || typeof input.note !== 'string') throw new Error('Nombre o nota incorrectos.');
-    const source = await chooseDirectory();
+    const source = await chooseDirectory(language);
     return source ? library.create({ source, name: input.name, note: input.note }) : null;
 });
 handler('backups:verify', id => library.verify(id));
-handler('backups:export', async id => {
-    const destination = await chooseDirectory();
+handler('backups:export', async (id, language) => {
+    const destination = await chooseDirectory(language);
     return destination ? library.exportBackup(id, destination) : null;
 });
 handler('transfer:open', () => openTransferApp());
@@ -50,7 +60,7 @@ handler('app:link', async key => {
     if (!Object.hasOwn(links, key)) throw new Error('Enlace desconocido.');
     await shell.openExternal(links[key]);
 });
-handler('mcp:copy', () => clipboard.writeText(configuration()));
+handler('mcp:copy', language => clipboard.writeText(configuration(language)));
 handler('mcp:config', configuration);
 
 function createWindow() {

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[Español](TROUBLESHOOTING.es.md) · **English**
+[Español](TROUBLESHOOTING.es.md) · **English** · [HTransferPS5](../README.md)
 
 ## PS5 does not appear in GarlicTransfer
 

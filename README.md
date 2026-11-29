@@ -4,11 +4,11 @@
 
 ![HTransferPS5](assets/cover.webp)
 
-HTransferPS5 is an independent desktop app for macOS, Windows, and Linux that organizes your own PS5 saves in a local library. It imports save files and supported metadata, keeps multiple versions, verifies their integrity with SHA-256, and exports working copies. The interface is in Spanish.
+HTransferPS5 is an independent desktop app for macOS, Windows, and Linux that organizes your own PS5 saves in a local library. It imports save files and supported metadata, keeps multiple versions, verifies their integrity with SHA-256, and exports working copies. The app picks English or Spanish based on your system language on first launch. Use the language selector to change it. The app remembers your choice.
 
 [Quick start](#quick-start) · [MCP](docs/MCP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-![HTransferPS5 home screen with a sample backup](docs/screenshots/desktop.webp)
+![HTransferPS5 home screen with a sample backup](docs/screenshots/desktop.en.webp)
 
 ## Quick start
 

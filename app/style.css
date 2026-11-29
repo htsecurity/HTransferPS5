@@ -26,6 +26,8 @@ nav button[aria-current="page"] svg { color: var(--mint); }
 .topbar { height: 57px; display: flex; align-items: center; justify-content: space-between; padding: 0 23px; border-bottom: 1px solid #2b3643; gap: 12px; }
 .crumb { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 650; }
 .crumb svg { width: 17px; height: 17px; color: var(--muted); }
+.topbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 13px; min-width: 0; }
+.language { flex: none; background: #172230; color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 5px 7px; font: inherit; font-size: 13px; }
 .connection { display: flex; align-items: center; gap: 10px; background: transparent; border: none; border-radius: 6px; padding: 7px 2px; color: #d8e0e9; }
 .connection > span:first-child { width: 9px; height: 9px; border-radius: 50%; background: #9bacc0; box-shadow: 0 0 0 3px #9bacc026; }
 .connection.connected > span:first-child { background: var(--mint); box-shadow: 0 0 0 3px #59e9bf33; }
@@ -135,6 +137,11 @@ dialog input, dialog textarea { border: 1px solid #4a5e73; border-radius: 7px; p
 @media (max-width: 520px) {
     .content { padding: 12px; }
     .topbar { padding: 0 12px; }
+    .topbar-actions { gap: 7px; }
+    .connection { font-size: 12px; gap: 5px; text-align: left; }
+    .crumb { gap: 5px; font-size: 13px; }
+    .crumb > [data-icon="right"] { display: none; }
+    .language { font-size: 12px; padding: 4px; }
     nav button { font-size: 12px; }
     nav button svg { display: none; }
     .hero { min-height: 255px; padding: 21px 15px; background-position: 36% center; }

@@ -1,6 +1,6 @@
 # Read-only MCP server
 
-[Español](MCP.es.md) · **English**
+[Español](MCP.es.md) · **English** · [HTransferPS5](../README.md)
 
 The server lets an MCP client look up versions already imported into your HTransferPS5 library and verify their integrity. The client runs a local process and communicates over standard input and output (`stdio`). [MCP transport specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
 
@@ -14,7 +14,8 @@ The server lets an MCP client look up versions already imported into your HTrans
      "mcpServers": {
        "htransferps5": {
          "command": "/absolute/path/to/node",
-         "args": ["/absolute/path/to/HTransferPS5/mcp/server.mjs"]
+         "args": ["/absolute/path/to/HTransferPS5/mcp/server.mjs"],
+         "env": { "HTRANSFER_LANGUAGE": "en" }
        }
      }
    }
@@ -22,7 +23,9 @@ The server lets an MCP client look up versions already imported into your HTrans
 
 3. Restart the client and call `list_backups`. The desktop app can stay closed while you query the library.
 
-In Windows JSON paths, escape each backslash, as in `"C:\\Program Files\\nodejs\\node.exe"`. If your library lives elsewhere, add `"env": { "HTRANSFER_LIBRARY_ROOT": "/absolute/path/to/library" }` to the server block. Point it to the library folder used by the desktop app.
+In Windows JSON paths, escape each backslash, as in `"C:\\Program Files\\nodejs\\node.exe"`. If your library lives elsewhere, add `HTRANSFER_LIBRARY_ROOT` with the absolute library path to `env`. Point it to the library folder used by the desktop app.
+
+`HTRANSFER_LANGUAGE` sets the language of the server’s titles, descriptions, and messages. Use `en` for English or `es` for Spanish. The configuration copied from HTransferPS5 includes the active language.
 
 | Operating system | Default library |
 | --- | --- |
