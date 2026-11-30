@@ -5,11 +5,11 @@
 [![Última versión](https://img.shields.io/github/v/release/htsecurity/HTransferPS5?label=versi%C3%B3n)](https://github.com/htsecurity/HTransferPS5/releases)
 [![Licencia: GPL-3.0](https://img.shields.io/github/license/htsecurity/HTransferPS5?label=licencia)](LICENSE)
 
-![HTransferPS5: guarda, verifica y restaura tus partidas de PS5](docs/images/banner.es.png)
+![HTransferPS5: guarda, verifica y exporta tus partidas de PS5](docs/images/banner.es.png)
 
 HTransferPS5 es una aplicación de escritorio gratuita que guarda una copia segura de tus partidas de PS5 en tu ordenador. Las partidas se descargan con **GarlicTransfer**, una aplicación aparte. HTransferPS5 las guarda en una biblioteca local, conserva varias versiones, comprueba con SHA-256 que ningún archivo ha cambiado y exporta una copia cuando la necesites. Nunca se conecta a la PS5 por sí misma. Hay versiones para macOS, Windows y Linux, en español o en inglés.
 
-[Descarga](#descarga) · [Recibir partidas](#recibir-y-guardar-tus-partidas) · [Devolver una partida](#devolver-una-partida-a-tu-ps5) · [Preguntas frecuentes](#preguntas-frecuentes) · [Solución de problemas](docs/TROUBLESHOOTING.es.md) · [MCP](docs/MCP.es.md)
+[Descarga](#descarga) · [Recibir partidas](#recibir-y-guardar-tus-partidas) · [Devolver una partida](#devolver-una-partida-a-tu-ps5) · [Editor de historia](#editor-de-historia) · [Buscar guardados](#buscar-guardados) · [Preguntas frecuentes](#preguntas-frecuentes) · [Solución de problemas](docs/TROUBLESHOOTING.es.md) · [MCP](docs/MCP.es.md)
 
 ## Cómo funciona
 
@@ -43,28 +43,33 @@ Beta significa que la aplicación se compila y pasa sus pruebas automáticas en 
 
 La aplicación sigue el idioma del sistema (español o inglés). Puedes cambiarlo con el selector **Idioma** de arriba a la derecha. La aplicación recuerda tu elección.
 
+![Inicio de HTransferPS5 con una copia de demostración inventada](docs/screenshots/home.es.png)
+
+Las capturas de este README usan datos de demostración inventados.
+
 ## Recibir y guardar tus partidas
 
 **Antes de empezar:** el ordenador y la PS5 tienen que estar en la misma red local, y necesitas GarlicTransfer.
 
 - **macOS:** en HTransferPS5, abre **Transferencia → Instalar GarlicTransfer**. Descarga el DMG oficial de GarlicTransfer 0.4.5, comprueba su SHA-256, añade la declaración de uso de red local y lo instala en `~/Applications`. Cuando abras GarlicTransfer y macOS pregunte si puede buscar dispositivos en redes locales, elige **Permitir**. Si ya tienes GarlicTransfer instalado, HTransferPS5 comprueba esa instalación. La página **Transferencia** muestra lo que ha encontrado, y puedes revisar el permiso más tarde en **Ajustes del Sistema → Privacidad y seguridad → Red local**.
 - **Windows y Linux:** instala GarlicTransfer desde sus [versiones oficiales](https://github.com/earthonion/GarlicTransfer/releases) y sigue sus instrucciones.
+- **Python:** En macOS y Linux, GarlicTransfer necesita Python 3.10 o posterior con el paquete `cryptography` (por ejemplo, instala Python desde python.org y ejecuta `python3 -m pip install cryptography`). La versión de Windows ya incluye Python.
 
 > [!NOTE]
 > Los nombres de los botones son los de GarlicTransfer 0.4.5 con su aspecto por defecto. GarlicTransfer solo está en inglés, así que los botones aparecen en inglés. Su documentación es la referencia para tu versión.
 
 **En GarlicTransfer**
 
-1. **Inicia sesión una vez.** Abre **Settings**, deja marcada **Use remote oracle (no jailbroken console needed)** y pulsa **Authorize this installation**. Aprueba la solicitud en el navegador con tu cuenta de GarlicSaves.
+1. **Inicia sesión una vez.** Abre **Settings**, deja marcada **Use remote oracle (no jailbroken console needed)** y pulsa **Authorize this installation**. Aprueba la solicitud en el navegador con tu cuenta de GarlicSaves. ¿Aún no tienes cuenta? Créala en [garlicsaves.com/register](https://garlicsaves.com/register).
 2. **Empareja la PS5.** Pulsa **Locate PS5 → Find PlayStations**, elige tu PS5 como **OFW** y pulsa **Pair this PS5**. En la PS5, ve a **Ajustes → Sistema → Software del sistema → Transferencia de datos** y elige **GarlicTransfer Pairing**. Es normal que la consola diga que no puede transferir datos. Espera a que GarlicTransfer diga **Paired!**. La versión 0.4.5 olvida el emparejamiento al reiniciarse, así que vuelve a emparejar después de reiniciarla.
-3. **Lista tus partidas.** Pulsa **PS5 to PC → Browse Console Saves**. Si la aplicación muestra «Console action required», pulsa brevemente el botón de encendido de la PS5 hasta que pite y suéltalo.
-4. **Descarga.** Marca las partidas que quieras y pulsa **Download selected**. Se guardan en `Documents/GarlicTransfer`, en una carpeta por consola.
+3. **Lista tus partidas.** Pulsa **PS5 to PC → Browse Console Saves**. La PS5 se queda en la pantalla de inicio. Si la aplicación muestra «Console action required», pulsa brevemente el botón de encendido de la PS5 hasta que pite y suéltalo.
+4. **Descarga.** Marca las partidas que quieras, pulsa **Download selected** y espera a que el estado diga «Downloaded N selected entries». Se guardan en `Documents/GarlicTransfer`, en una carpeta por consola.
 5. **Termina.** Pulsa **Finish and reboot console** y después **Continue**.
 
 **En HTransferPS5**
 
 6. Pulsa **Crear copia**. Ponle un **Nombre** y, si quieres, una **Nota opcional** para distinguir versiones.
-7. Pulsa **Elegir carpeta y guardar** y elige la carpeta descargada que contiene los archivos `sdimg_*`. Para conservar también los metadatos de transferencia, elige la carpeta del perfil de la consola que contiene `Saves` y `Transfer-Metadata`. Verás «Copia guardada en la biblioteca.».
+7. Pulsa **Elegir carpeta y guardar** y elige la carpeta descargada que contiene los archivos `sdimg_*`. Para conservar también los metadatos de transferencia, elige la carpeta del perfil de la consola que contiene `Saves` y `Transfer-Metadata`. Verás «Copia guardada en la biblioteca».
 8. En **Biblioteca**, pulsa **Verificar**. «Integridad verificada» significa que cada archivo coincide con la lista creada al importarlo. Conserva también la carpeta original de GarlicTransfer.
 
 | Crea una copia a partir de una descarga de GarlicTransfer | Compruébala con SHA-256 y exporta una copia |
@@ -76,18 +81,14 @@ La aplicación sigue el idioma del sistema (español o inglés). Puedes cambiarl
 > [!WARNING]
 > Subir partidas puede sobrescribir o borrar partidas de la PS5. Si vas a sustituir una partida que ya está en la consola, GarlicTransfer te pide que la borres antes. Antes de empezar, guarda tu progreso actual en un sitio desde el que puedas recuperarlo, como el [almacenamiento en la nube de PlayStation Plus](https://www.playstation.com/es-es/support/subscriptions/ps5-ps-plus-cloud-storage/) o una [copia en USB](https://www.playstation.com/es-es/support/hardware/back-up-ps5-data-USB/). Restaurar una copia de consola en USB borra los datos actuales de la PS5.
 
-1. **Ten una copia verificada.** En HTransferPS5, pulsa **Verificar** en la versión que quieres y después **Exportar** para guardarla en una carpeta fuera de la biblioteca. Conserva la estructura de archivos, la carpeta del perfil con sus metadatos de transferencia y una segunda copia.
+1. **Ten una copia verificada.** En HTransferPS5, pulsa **Verificar** en la versión que quieres y después **Exportar** para guardarla en una carpeta fuera de la biblioteca. Conserva la estructura de archivos, la carpeta del perfil con sus metadatos de transferencia y una segunda copia. GarlicTransfer sube lo que hay en su propia carpeta de descargas de esa consola. Tu exportación es una copia de seguridad. Todavía no se ha probado a copiar una versión de la biblioteca en esa carpeta antes de subirla.
 2. **¿Vas a sustituir una partida? Bórrala antes en la PS5.** GarlicTransfer dice: «If replacing an existing save, delete it on the PS5. New external saves do not need this step.» (si sustituyes una partida existente, bórrala en la PS5; las partidas externas nuevas no necesitan este paso).
-3. **Prepara la subida.** En GarlicTransfer, pulsa **PC to PS5 → Prepare Upload**. En **Upload destination**, elige el usuario, marca el juego o sus partidas y pulsa **Upload**.
+3. **Prepara la subida.** Comprueba que GarlicTransfer tiene la sesión iniciada y la PS5 emparejada (pasos 1 y 2 de [Recibir](#recibir-y-guardar-tus-partidas); la 0.4.5 olvida el emparejamiento al reiniciarse). Después, en GarlicTransfer, pulsa **PC to PS5 → Prepare Upload**. En **Upload destination**, elige el usuario, marca el juego o sus partidas y pulsa **Upload**.
 4. **Acéptala en la PS5.** Ve a **Ajustes → Sistema → Software del sistema → Transferencia de datos**, elige **GarlicTransfer** y sigue las instrucciones. No pulses el botón de encendido de la PS5 durante la subida.
 5. **Compruébalo.** Cuando termine la transferencia, pulsa **Cancel** en GarlicTransfer para dejar de esperar. Abre el juego con el perfil correcto y carga la partida.
 
 > [!NOTE]
-> GarlicTransfer sube las partidas de su propia carpeta de descargas de esa consola. No tiene un botón para «elegir una copia de HTransferPS5». La exportación de HTransferPS5 te da una copia verificada de los archivos, y la aplicación tiene una guía **Enviar a PS5** más breve. SHA-256 solo demuestra que los archivos no han cambiado: si el juego, la cuenta y el software de la consola aceptan la partida se ve al cargarla. Los pasos dependen de tu versión de GarlicTransfer y del software del sistema de la PS5. Consulta también la [guía oficial de transferencia de PlayStation](https://www.playstation.com/es-es/support/hardware/transfer-games-saved-data-ps4-ps5/).
-
-![Inicio de HTransferPS5 con una copia de demostración](docs/screenshots/desktop.webp)
-
-Las capturas usan datos de demostración inventados.
+> GarlicTransfer no tiene un botón para «elegir una copia de HTransferPS5». La guía **Enviar a PS5** de la aplicación, más breve, dice que selecciones la copia y la cuenta de destino; en GarlicTransfer eliges el usuario de destino y el juego, como en el paso 3. SHA-256 solo demuestra que los archivos no han cambiado: si el juego, la cuenta y el software de la consola aceptan la partida se ve al cargarla. Los pasos dependen de tu versión de GarlicTransfer y del software del sistema de la PS5. Consulta también la [guía oficial de transferencia de PlayStation](https://www.playstation.com/es-es/support/hardware/transfer-games-saved-data-ps4-ps5/).
 
 ## Buscar guardados
 
@@ -95,20 +96,51 @@ Abre **Buscar guardados**, escribe el título del juego y pulsa **Buscar en GitH
 
 ## Editor de historia
 
-El **Editor de guardados** muestra el tipo, el tamaño y el SHA-256 de cualquier archivo con **Elegir archivo** (los JSON muestran hasta 8 KiB; los ZIP y otros binarios, los primeros 64 bytes en hexadecimal). Para el modo historia de GTA VI edita una **copia descifrada en formato JSAV**. Necesita Python 3.10 o posterior, y la primera vez **Preparar editor** descarga los módulos de Save Garage 1.36.2 y comprueba sus hashes. Pulsa **Ver datos de la partida**, elige **Desbloquear los 61 trucos**, **Maximizar atributos de Jason y Lucía**, **Llenar el blindaje**, **Salud** (del personaje activo) o el perfil de cada personaje (comprueba el nombre del estado en el juego) y pulsa **Guardar una copia editada** con un nombre nuevo. La edición se hace en tu ordenador y el archivo original nunca cambia. Para el editor completo, con dinero, partes de la lista del 100 %, personajes y estadísticas en bruto, usa **[GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)**. Su README también explica cómo conseguir el archivo descifrado.
+El **Editor de guardados** edita partidas del modo historia de GTA VI. Trabaja con una **copia descifrada** del archivo de historia, nunca con el contenedor cifrado `sdimg_*`, y siempre escribe un archivo nuevo. Para sacar el archivo descifrado de GarlicTransfer y volver a meter tu copia editada, consulta [Devolver una partida de GTA VI editada a tu PS5](#devolver-una-partida-de-gta-vi-editada-a-tu-ps5). El editor necesita Python 3.10 o posterior.
+
+1. Abre **Editor de guardados** y pulsa **Elegir archivo**. Muestra el tipo, el tamaño y el SHA-256 del archivo.
+2. La primera vez, pulsa **Preparar editor**. Descarga los módulos de Save Garage 1.36.2 y comprueba sus hashes.
+3. Pulsa **Ver datos de la partida**.
+4. Elige los cambios: **Desbloquear los 61 trucos**, **Maximizar atributos de Jason y Lucía**, **Llenar el blindaje**, **Salud** (del personaje activo) o el perfil de cada personaje (comprueba el nombre del estado en el juego).
+5. Pulsa **Guardar una copia editada** y ponle un nombre nuevo.
+
+La edición se hace en tu ordenador. Si el archivo no es una partida de historia descifrada, el editor muestra «Selecciona un guardado descifrado de GTA VI». Para el editor completo, con dinero, partes de la lista del 100 %, personajes y estadísticas en bruto, usa **[GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)**. Su README explica qué hace cada cambio.
 
 > [!WARNING]
-> **Los trucos son experimentales.** El editor los marca como desbloqueados en la copia, pero aún no los hemos visto en el juego, así que conserva tu copia de seguridad. Super Jump no se puede desbloquear. Usar un truco en el juego desactiva el guardado y los trofeos durante esa sesión. Solo modo historia: no uses nunca partidas editadas en línea.
+> **Todos los cambios de este editor son experimentales.** Aún no se ha cargado ninguno en una PS5, así que conserva tu copia de seguridad. El editor marca los trucos como desbloqueados en la copia, pero aún no los hemos visto en el juego. El juego solo muestra los trucos tras el final de la historia; este editor no tiene opción para mostrarlos antes (GTA VI Save Lab tiene **Usar trucos antes de terminar la historia**). Super Jump no se puede desbloquear. Usar un truco en el juego desactiva el guardado y los trofeos durante esa sesión. Solo modo historia: no uses nunca partidas editadas en línea.
 
 <details>
 <summary>Qué se ha probado en GTA VI Save Lab 1.0.0</summary>
 
 - [GTA VI Save Lab 1.0.0](https://github.com/htsecurity/GTA-VI-Save-Lab/releases/latest) se probó de principio a fin con una copia de una partida real en un Mac: abrir, editar, guardar la copia y volver a leerla. Todavía no se ha cargado ninguna copia de Save Lab en una PS5.
-- El dinero y las partes de progreso Gimnasios, Descubrimientos, Actividades (meditación) y Perista están marcados como **Probado**, según las notas de PS5 de Save Garage 1.36.2. Todo lo demás, trucos incluidos, es **Experimental**.
+- El dinero (sin los montones extra) y las partes de progreso Gimnasios, Descubrimientos, Actividades (meditación) y Perista están marcados como **Probado**, según las notas de PS5 de Save Garage 1.36.2. Todo lo demás, trucos incluidos, es **Experimental**.
 - Completa partes de la lista del 100 %, no el 100 % entero.
 - macOS con Apple Silicon es compatible. Las versiones para Windows, Linux y Mac con Intel están en beta.
 
 </details>
+
+## Devolver una partida de GTA VI editada a tu PS5
+
+> [!WARNING]
+> Nadie ha cargado todavía en una PS5 una copia editada con HTransferPS5 o GTA VI Save Lab. El autor ha hecho los pasos de sustituir, cifrar y subir de abajo con GarlicTransfer 0.4.2, usando un archivo de partida sin editar. Guarda antes tu progreso actual (mira el aviso de [Devolver una partida](#devolver-una-partida-a-tu-ps5)).
+
+Necesitas las partidas del juego descargadas con GarlicTransfer y guardadas en HTransferPS5 (mira [Recibir y guardar tus partidas](#recibir-y-guardar-tus-partidas)). Usa una ranura de guardado manual, no el autoguardado.
+
+**En GarlicTransfer: saca el archivo de historia descifrado**
+
+1. **Descifra la ranura.** Abre **Local files**, elige la consola y el usuario, después el juego y después el contenedor de la ranura manual, con un nombre como `sdimg_SAVEDATASARC000N`. Pulsa **Decrypt & edit**. Esto sube la partida a los equipos (workers) voluntarios de GarlicSaves, que la descifran y la devuelven.
+2. **Exporta el archivo de historia.** En la lista de archivos descifrados, selecciona `SARC000N` (no tiene extensión), pulsa **More ▾ → Export file** y guárdalo. Deja GarlicTransfer en esa pantalla.
+
+**Edita la copia**
+
+3. Abre el archivo exportado en el **Editor de guardados** (mira [Editor de historia](#editor-de-historia)) o en GTA VI Save Lab, haz los cambios y guarda un archivo nuevo: **Guardar una copia editada** en HTransferPS5, **Guardar copia editada** en Save Lab. Una ranura descifrada no siempre es un archivo de historia JSAV. Si el editor la rechaza, no sigas.
+
+**En GarlicTransfer: vuelve a cifrar y sube**
+
+4. **Mete la copia editada.** En la pantalla de archivos descifrados, selecciona `SARC000N` → **More ▾ → Replace file…** y elige tu copia editada. El archivo conserva el nombre `SARC000N`. Deja marcada la opción **Use current ID** (viene marcada por defecto) para que la partida conserve su propia cuenta.
+5. **Cifra.** Pulsa **Save & encrypt** y después **Continue** cuando GarlicTransfer pida sustituir la partida («A backup will be created first.», es decir, antes se crea una copia de seguridad). Al cifrar, la partida también se sube a los equipos de GarlicSaves.
+6. **Sube.** Borra las partidas de ese juego en la PS5 (paso 2 de [Devolver una partida](#devolver-una-partida-a-tu-ps5)) y sigue allí los pasos 3 a 5.
+7. **Cárgala.** En el juego, elige **Cargar partida** y selecciona la misma ranura que editaste. Conserva su título antiguo.
 
 ## Preguntas frecuentes
 
@@ -143,8 +175,8 @@ Las versiones para Windows y Linux se compilan y se prueban automáticamente en 
 <details>
 <summary><b>¿Qué son GarlicTransfer y GarlicSaves?</b></summary>
 
-- **[GarlicTransfer](https://github.com/earthonion/GarlicTransfer)**, de earthonion, es la aplicación aparte que descarga partidas de la PS5 y las vuelve a subir mediante la Transferencia de datos de la propia PS5. HTransferPS5 instala la versión 0.4.5 en macOS; la última es la 0.4.15. El autor ha hecho descargas reales, descifrado-sustitución-cifrado y subidas con GarlicTransfer 0.4.2 en un Mac y una PS5.
-- **GarlicSaves** es un servicio que mantienen voluntarios. GarlicTransfer inicia sesión en él con tu cuenta de GarlicSaves y usa sus equipos (workers) para calcular las claves de las transferencias. **Decrypt** y **Encrypt** en GarlicTransfer suben la propia partida a esos equipos.
+- **[GarlicTransfer](https://github.com/earthonion/GarlicTransfer)**, de earthonion, es la aplicación aparte que descarga partidas de la PS5 y las vuelve a subir mediante la Transferencia de datos de la propia PS5. HTransferPS5 instala la versión 0.4.5 en macOS; hay versiones más nuevas (la 0.4.15 el 30 de noviembre de 2026). El autor ha hecho descargas reales, descifrado-sustitución-cifrado y subidas con GarlicTransfer 0.4.2 en un Mac y una PS5.
+- **GarlicSaves** es un servicio en línea cuyos equipos (workers) mantienen voluntarios. GarlicTransfer inicia sesión en él con tu cuenta de GarlicSaves y usa sus equipos (workers) para calcular las claves de las transferencias. **Decrypt** y **Encrypt** en GarlicTransfer suben la propia partida a esos equipos.
 - HTransferPS5 no forma parte de ninguno de los dos proyectos. [Qué datos maneja cada aplicación](docs/TROUBLESHOOTING.es.md#garlictransfer-garlicsaves-y-la-biblioteca-local)
 
 </details>

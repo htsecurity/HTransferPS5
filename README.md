@@ -5,11 +5,11 @@
 [![Latest release](https://img.shields.io/github/v/release/htsecurity/HTransferPS5?label=release)](https://github.com/htsecurity/HTransferPS5/releases)
 [![Licence: GPL-3.0](https://img.shields.io/github/license/htsecurity/HTransferPS5)](LICENSE)
 
-![HTransferPS5: back up, verify and restore your PS5 saves](docs/images/banner.en.png)
+![HTransferPS5: back up, verify and export your PS5 saves](docs/images/banner.en.png)
 
 HTransferPS5 is a free desktop app that keeps a safe copy of your PS5 saves on your computer. You download your saves with **GarlicTransfer**, a separate app. HTransferPS5 stores them in a local library, keeps several versions, checks with SHA-256 that no file has changed, and exports a copy whenever you need one. It never connects to the PS5 itself. There are builds for macOS, Windows and Linux, in English or Spanish.
 
-[Download](#download) · [Receive saves](#receive-and-back-up-your-saves) · [Send a save back](#send-a-save-back-to-your-ps5) · [FAQ](#faq) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [MCP](docs/MCP.md)
+[Download](#download) · [Receive saves](#receive-and-back-up-your-saves) · [Send a save back](#send-a-save-back-to-your-ps5) · [Story editor](#story-editor) · [Find saves](#find-saves) · [FAQ](#faq) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [MCP](docs/MCP.md)
 
 ## How it works
 
@@ -43,22 +43,27 @@ Beta means the app is built and its automated tests run in CI, but nobody has tr
 
 The app follows your system language (English or Spanish). Change it with the **Language** selector at the top right. The app remembers your choice.
 
+![HTransferPS5 home screen with a made-up demo backup](docs/screenshots/home.en.png)
+
+The screenshots in this README use made-up demo data.
+
 ## Receive and back up your saves
 
 **Before you start:** your computer and PS5 must be on the same local network, and you need GarlicTransfer.
 
 - **macOS:** in HTransferPS5, open **Transfer → Install GarlicTransfer**. It downloads the official GarlicTransfer 0.4.5 DMG, checks its SHA-256, adds the local network usage description and installs it in `~/Applications`. When you open GarlicTransfer and macOS asks whether it may find devices on local networks, choose **Allow**. If GarlicTransfer is already installed, HTransferPS5 checks that installation instead. The **Transfer** page shows what it found, and you can check the permission later in **System Settings → Privacy & Security → Local Network**.
 - **Windows and Linux:** install GarlicTransfer from its [official releases](https://github.com/earthonion/GarlicTransfer/releases) and follow its instructions.
+- **Python:** On macOS and Linux, GarlicTransfer needs Python 3.10 or later with the `cryptography` package (for example, install Python from python.org, then run `python3 -m pip install cryptography`). The Windows version includes Python.
 
 > [!NOTE]
 > The button names below come from GarlicTransfer 0.4.5 with its default look. GarlicTransfer is in English only. Its own docs are the reference for your version.
 
 **In GarlicTransfer**
 
-1. **Sign in once.** Open **Settings**, keep **Use remote oracle (no jailbroken console needed)** ticked, and click **Authorize this installation**. Approve the request in your browser with your GarlicSaves account.
+1. **Sign in once.** Open **Settings**, keep **Use remote oracle (no jailbroken console needed)** ticked, and click **Authorize this installation**. Approve the request in your browser with your GarlicSaves account. No account yet? Create one at [garlicsaves.com/register](https://garlicsaves.com/register).
 2. **Pair the PS5.** Click **Locate PS5 → Find PlayStations**, choose your PS5 as **OFW**, then click **Pair this PS5**. On the PS5, go to **Settings → System → System Software → Data Transfer** and select **GarlicTransfer Pairing**. "Can't transfer data" is expected there. Wait until GarlicTransfer says **Paired!**. Version 0.4.5 forgets the pairing when it restarts, so pair again after a restart.
-3. **List your saves.** Click **PS5 to PC → Browse Console Saves**. If the app shows "Console action required", briefly press the PS5 power button until it beeps, then release it.
-4. **Download.** Tick the saves you want and click **Download selected**. They go to `Documents/GarlicTransfer`, in one folder per console.
+3. **List your saves.** Click **PS5 to PC → Browse Console Saves**. The PS5 stays at its home screen. If the app shows "Console action required", briefly press the PS5 power button until it beeps, then release it.
+4. **Download.** Tick the saves you want, click **Download selected** and wait until the status says "Downloaded N selected entries". They go to `Documents/GarlicTransfer`, in one folder per console.
 5. **Finish.** Click **Finish and reboot console**, then **Continue**.
 
 **In HTransferPS5**
@@ -76,18 +81,14 @@ The app follows your system language (English or Spanish). Change it with the **
 > [!WARNING]
 > Uploading can overwrite or remove saves on the PS5. If you are replacing a save that is already there, GarlicTransfer asks you to delete it on the console first. Before you start, back up your current progress somewhere you can restore it from, such as [PlayStation Plus cloud storage](https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/) or a [USB backup](https://www.playstation.com/en-us/support/hardware/back-up-ps5-data-USB/). Restoring a USB console backup erases the current data on the PS5.
 
-1. **Keep a verified copy.** In HTransferPS5, **Verify** the version you want and **Export** it to a folder outside the library. Keep the file structure, the profile folder with its transfer metadata, and a second copy.
+1. **Keep a verified copy.** In HTransferPS5, **Verify** the version you want and **Export** it to a folder outside the library. Keep the file structure, the profile folder with its transfer metadata, and a second copy. GarlicTransfer uploads what is in its own download folder for that console. Your export is a safety copy. Copying a library version back into that folder before uploading hasn't been tested yet.
 2. **Replacing a save? Delete it on the PS5 first.** GarlicTransfer says: "If replacing an existing save, delete it on the PS5. New external saves do not need this step."
-3. **Prepare the upload.** In GarlicTransfer, click **PC to PS5 → Prepare Upload**. Under **Upload destination**, choose the user, tick the game or its saves, and click **Upload**.
+3. **Prepare the upload.** Make sure GarlicTransfer is signed in and the PS5 is paired (steps 1 and 2 of [Receive](#receive-and-back-up-your-saves); 0.4.5 forgets the pairing after a restart). Then, in GarlicTransfer, click **PC to PS5 → Prepare Upload**. Under **Upload destination**, choose the user, tick the game or its saves, and click **Upload**.
 4. **Accept it on the PS5.** Go to **Settings → System → System Software → Data Transfer**, select **GarlicTransfer** and follow the prompts. Don't press the PS5 power button during an upload.
 5. **Check it.** When the transfer ends, click **Cancel** in GarlicTransfer to stop waiting. Open the game with the right profile and load the save.
 
 > [!NOTE]
-> GarlicTransfer uploads the saves in its own download folder for that console. It has no "pick an HTransferPS5 backup" button. HTransferPS5's export gives you a verified copy of the files, and the app has a shorter **Send to PS5** guide. SHA-256 only proves the files are unchanged: whether the game, account and console software accept a save shows when you load it. The steps depend on your GarlicTransfer version and PS5 system software. See also the [official PlayStation transfer guide](https://www.playstation.com/en-us/support/hardware/transfer-games-saved-data-ps4-ps5/).
-
-![HTransferPS5 home screen with a sample backup](docs/screenshots/desktop.en.webp)
-
-The screenshots use made-up demo data.
+> GarlicTransfer has no "pick an HTransferPS5 backup" button. HTransferPS5's shorter in-app **Send to PS5** guide says to choose the backup and destination account; in GarlicTransfer you choose the destination user and the game, as in step 3. SHA-256 only proves the files are unchanged: whether the game, account and console software accept a save shows when you load it. The steps depend on your GarlicTransfer version and PS5 system software. See also the [official PlayStation transfer guide](https://www.playstation.com/en-us/support/hardware/transfer-games-saved-data-ps4-ps5/).
 
 ## Find saves
 
@@ -95,20 +96,51 @@ Open **Find saves**, type the game title and click **Search GitHub**. Open a rep
 
 ## Story editor
 
-The **Save editor** shows any file's type, size and SHA-256 after **Choose file** (JSON shows up to 8 KiB; ZIP and other binary files show the first 64 bytes as hex). For GTA VI story mode it edits a **decrypted JSAV copy**. It needs Python 3.10 or later, and the first time, **Set up editor** downloads the Save Garage 1.36.2 modules and checks their hashes. Click **View save details**, choose **Unlock all 61 cheats**, **Max out Jason and Lucía’s attributes**, **Fill armour**, **Health** (for the active character) or each character's profile score (check the rating name in game), then click **Save an edited copy** with a new name. Edits run on your computer, and your original file is never changed. For the full editor, with money, parts of the 100% checklist, characters and raw stats, use **[GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)**. Its README also explains how to get the decrypted file.
+The **Save editor** edits GTA VI story mode saves. It works on a **decrypted copy** of the story file, never on the encrypted `sdimg_*` container, and it always writes a new file. To get the decrypted file out of GarlicTransfer, and to put your edited copy back, see [Put an edited GTA VI save back on your PS5](#put-an-edited-gta-vi-save-back-on-your-ps5). The editor needs Python 3.10 or later.
+
+1. Open **Save editor** and click **Choose file**. It shows the file's type, size and SHA-256.
+2. The first time, click **Set up editor**. It downloads the Save Garage 1.36.2 modules and checks their hashes.
+3. Click **View save details**.
+4. Pick your changes: **Unlock all 61 cheats**, **Max out Jason and Lucía’s attributes**, **Fill armour**, **Health** (for the active character) or each character's profile score (check the rating name in game).
+5. Click **Save an edited copy** and give it a new name.
+
+The editing runs on your computer. If the file isn't a decrypted story save, the editor says "Select a decrypted GTA VI save." For the full editor, with money, parts of the 100% checklist, characters and raw stats, use **[GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)**. Its README covers what each edit does.
 
 > [!WARNING]
-> **Cheats are Experimental.** The editor marks them unlocked in the copy, but we haven't seen them in game yet, so keep your backup. Super Jump can't be unlocked. Using a cheat in game turns off saving and trophies for that session. Story mode only: never use edited saves online.
+> **Every edit here is Experimental.** None has been loaded on a PS5 yet, so keep your backup. The editor marks cheats unlocked in the copy, but we haven't seen them in game yet. The game lists cheats only after the story ending; this editor has no option to show them earlier (GTA VI Save Lab has **Use cheats before finishing the story**). Super Jump can't be unlocked. Using a cheat in game turns off saving and trophies for that session. Story mode only: never use edited saves online.
 
 <details>
 <summary>What has been tested in GTA VI Save Lab 1.0.0</summary>
 
 - [GTA VI Save Lab 1.0.0](https://github.com/htsecurity/GTA-VI-Save-Lab/releases/latest) was tested end to end on a copy of a real save on a Mac: open, edit, save the copy, read it back. No Save Lab copy has been loaded on a PS5 yet.
-- Money and the completion parts Gyms, Discovery, Activities (meditation) and Fencing are marked **Tested**, based on Save Garage 1.36.2's PS5 notes. Everything else, cheats included, is **Experimental**.
+- Money (without the extra stacks) and the completion parts Gyms, Discovery, Activities (meditation) and Fencing are marked **Tested**, based on Save Garage 1.36.2's PS5 notes. Everything else, cheats included, is **Experimental**.
 - It completes parts of the 100% checklist, not the whole 100%.
 - macOS on Apple Silicon is supported. Windows, Linux and Intel Mac builds are in beta.
 
 </details>
+
+## Put an edited GTA VI save back on your PS5
+
+> [!WARNING]
+> Nobody has loaded a copy edited by HTransferPS5 or GTA VI Save Lab on a PS5 yet. The author has done the replace, encrypt and upload steps below with GarlicTransfer 0.4.2, using an unedited save file. Back up your current progress first (see the warning in [Send a save back](#send-a-save-back-to-your-ps5)).
+
+You need the game's saves downloaded with GarlicTransfer and backed up in HTransferPS5 (see [Receive and back up your saves](#receive-and-back-up-your-saves)). Use a manual save slot, not the autosave.
+
+**In GarlicTransfer: get the decrypted story file**
+
+1. **Decrypt the slot.** Open **Local files**, choose the console and user, then the game, then the manual slot's container, named like `sdimg_SAVEDATASARC000N`. Click **Decrypt & edit**. This uploads the save to the GarlicSaves volunteer workers, which decrypt it and send it back.
+2. **Export the story file.** In the list of decrypted files, select `SARC000N` (it has no extension), click **More ▾ → Export file** and save it. Leave GarlicTransfer on this screen.
+
+**Edit the copy**
+
+3. Open the exported file in **Save editor** (see [Story editor](#story-editor)) or in GTA VI Save Lab, make your changes and save a new file: **Save an edited copy** in HTransferPS5, **Save edited copy** in Save Lab. A decrypted slot is not always a JSAV story file. If the editor refuses it, stop here.
+
+**In GarlicTransfer: re-encrypt and upload**
+
+4. **Put the edited copy in.** On the decrypted files screen, select `SARC000N` → **More ▾ → Replace file…** and pick your edited copy. The file keeps the name `SARC000N`. Keep **Use current ID** ticked (it is by default), so the save keeps its own account.
+5. **Encrypt.** Click **Save & encrypt**, then **Continue** when GarlicTransfer asks to replace the save ("A backup will be created first."). Encrypting also uploads the save to the GarlicSaves workers.
+6. **Upload.** Delete that game's saves on the PS5 (step 2 of [Send a save back](#send-a-save-back-to-your-ps5)), then follow steps 3 to 5 there.
+7. **Load it.** In the game, choose **Load Game** and pick the same slot you edited. It keeps its old title.
 
 ## FAQ
 
@@ -143,8 +175,8 @@ The Windows and Linux builds are made and tested automatically in CI, but nobody
 <details>
 <summary><b>What are GarlicTransfer and GarlicSaves?</b></summary>
 
-- **[GarlicTransfer](https://github.com/earthonion/GarlicTransfer)**, by earthonion, is the separate app that downloads saves from the PS5 and uploads them back, through the PS5's own Data Transfer. HTransferPS5 installs version 0.4.5 on macOS; the latest is 0.4.15. The author has done real downloads, decrypt-replace-encrypt and uploads with GarlicTransfer 0.4.2 on a Mac and a PS5.
-- **GarlicSaves** is a service run by volunteers. GarlicTransfer signs in to it with your GarlicSaves account and uses its workers to work out the keys for transfers. **Decrypt** and **Encrypt** in GarlicTransfer upload the save itself to those workers.
+- **[GarlicTransfer](https://github.com/earthonion/GarlicTransfer)**, by earthonion, is the separate app that downloads saves from the PS5 and uploads them back, through the PS5's own Data Transfer. HTransferPS5 installs version 0.4.5 on macOS; newer versions exist (0.4.15 on 30 Nov 2026). The author has done real downloads, decrypt-replace-encrypt and uploads with GarlicTransfer 0.4.2 on a Mac and a PS5.
+- **GarlicSaves** is an online service whose workers are run by volunteers. GarlicTransfer signs in to it with your GarlicSaves account and uses its workers to work out the keys for transfers. **Decrypt** and **Encrypt** in GarlicTransfer upload the save itself to those workers.
 - HTransferPS5 is not part of either project. [What each app handles](docs/TROUBLESHOOTING.md#garlictransfer-garlicsaves-and-the-local-library)
 
 </details>
