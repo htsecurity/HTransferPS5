@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import childProcess, { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, renameSync, symlinkSync } from 'node:fs';
 import fs from 'node:fs/promises';
@@ -21,13 +21,19 @@ async function fixture(t) {
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   t.mock.method(os, 'homedir', () => root);
   t.mock.method(os, 'tmpdir', () => root);
+  // Every way the code reaches /Applications (lstat, access, plutil) goes to the test's own folder, so the suite
+  // never depends on a GarlicTransfer installed on the machine running it (it passed on a developer's Mac with one
+  // and failed on CI without).
+  const isSystem = target => typeof target === 'string' &&
+    (target === '/Applications' || target.startsWith('/Applications/'));
+  const toFixture = target => isSystem(target) ? path.join(root, 'system-apps', path.relative('/Applications', target)) : target;
   const lstat = fs.lstat;
-  t.mock.method(fs, 'lstat', (target, ...args) => lstat(
-    target === '/Applications' || target.startsWith('/Applications/')
-      ? path.join(root, 'system-apps', path.relative('/Applications', target))
-      : target,
-    ...args,
-  ));
+  t.mock.method(fs, 'lstat', (target, ...args) => lstat(toFixture(target), ...args));
+  const access = fs.access;
+  t.mock.method(fs, 'access', (target, ...args) => access(toFixture(target), ...args));
+  const execFile = childProcess.execFile;
+  t.mock.method(childProcess, 'execFile', (file, args, ...rest) =>
+    execFile(file, Array.isArray(args) ? args.map(toFixture) : args, ...rest));
 
   const scriptPath = path.join(root, 'prepare-test.sh');
   await fs.writeFile(scriptPath, `#!/bin/bash
