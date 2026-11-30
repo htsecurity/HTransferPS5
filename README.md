@@ -139,7 +139,7 @@ You need the game's saves downloaded with GarlicTransfer and backed up in HTrans
 
 4. **Put the edited copy in.** On the decrypted files screen, select `SARC000N` → **More ▾ → Replace file…** and pick your edited copy. The file keeps the name `SARC000N`. Keep **Use current ID** ticked (it is by default), so the save keeps its own account.
 5. **Encrypt.** Click **Save & encrypt**, then **Continue** when GarlicTransfer asks to replace the save ("A backup will be created first."). Encrypting also uploads the save to the GarlicSaves workers.
-6. **Upload.** Delete that game's saves on the PS5 (step 2 of [Send a save back](#send-a-save-back-to-your-ps5)), then follow steps 3 to 5 there.
+6. **Upload.** The upload puts back only the slots you downloaded, so make sure you downloaded **every** save of the game first (all ticked in Receive step 4) and backed them up. Then delete that game's saves on the PS5 (step 2 of [Send a save back](#send-a-save-back-to-your-ps5)) and follow steps 3 to 5 there, ticking the whole game. The author did it this way: deleted all of the game's saves, then uploaded the game's whole set.
 7. **Load it.** In the game, choose **Load Game** and pick the same slot you edited. It keeps its old title.
 
 ## FAQ

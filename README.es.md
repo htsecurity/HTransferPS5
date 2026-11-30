@@ -139,7 +139,7 @@ Necesitas las partidas del juego descargadas con GarlicTransfer y guardadas en H
 
 4. **Mete la copia editada.** En la pantalla de archivos descifrados, selecciona `SARC000N` → **More ▾ → Replace file…** y elige tu copia editada. El archivo conserva el nombre `SARC000N`. Deja marcada la opción **Use current ID** (viene marcada por defecto) para que la partida conserve su propia cuenta.
 5. **Cifra.** Pulsa **Save & encrypt** y después **Continue** cuando GarlicTransfer pida sustituir la partida («A backup will be created first.», es decir, antes se crea una copia de seguridad). Al cifrar, la partida también se sube a los equipos de GarlicSaves.
-6. **Sube.** Borra las partidas de ese juego en la PS5 (paso 2 de [Devolver una partida](#devolver-una-partida-a-tu-ps5)) y sigue allí los pasos 3 a 5.
+6. **Sube.** La subida solo devuelve las ranuras que descargaste, así que asegúrate de haber descargado **todas** las partidas del juego (todas marcadas en el paso 4 de Recibir) y de tener la copia. Después borra las partidas de ese juego en la PS5 (paso 2 de [Devolver una partida](#devolver-una-partida-a-tu-ps5)) y sigue allí los pasos 3 a 5, marcando el juego entero. El autor lo hizo así: borró todas las partidas del juego y subió el conjunto completo.
 7. **Cárgala.** En el juego, elige **Cargar partida** y selecciona la misma ranura que editaste. Conserva su título antiguo.
 
 ## Preguntas frecuentes
