@@ -10,6 +10,10 @@ HTransferPS5 is an independent desktop app for macOS, Windows, and Linux that or
 
 ![HTransferPS5 home screen with a sample backup](docs/screenshots/desktop.en.webp)
 
+| Create a backup from a GarlicTransfer download | Verify it with SHA-256, then export a copy |
+| --- | --- |
+| ![Create backup dialog with a made-up demo save](docs/screenshots/create-backup.en.png) | ![Library with a verified demo backup](docs/screenshots/library-verified.en.png) |
+
 ## Quick start
 
 Download the packages for macOS, Windows, and Linux from [Releases](https://github.com/htsecurity/HTransferPS5/releases). Follow these steps to run the app from source or set up MCP.

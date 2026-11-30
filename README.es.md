@@ -10,6 +10,10 @@ Aplicación independiente para macOS, Windows y Linux que organiza tus propias p
 
 ![Inicio de HTransferPS5 con una copia de demostración](docs/screenshots/desktop.webp)
 
+| Crea una copia a partir de una descarga de GarlicTransfer | Compruébala con SHA-256 y exporta una copia |
+| --- | --- |
+| ![Diálogo Crear copia con una partida de demostración inventada](docs/screenshots/create-backup.es.png) | ![Biblioteca con una copia de demostración verificada](docs/screenshots/library-verified.es.png) |
+
 ## Inicio rápido
 
 Puedes descargar los paquetes para macOS, Windows y Linux desde [Releases](https://github.com/htsecurity/HTransferPS5/releases). Para ejecutar desde código fuente o usar el MCP, sigue estos pasos.
