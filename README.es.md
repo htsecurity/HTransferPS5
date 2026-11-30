@@ -13,6 +13,8 @@ HTransferPS5 es una aplicación de escritorio gratuita que guarda una copia segu
 
 > [!TIP]
 > **Apoya el proyecto ⭐** Si HTransferPS5 y [GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab) reciben suficiente apoyo (estrellas, compartidos, comentarios), grabaré yo mismo todo el proceso de verdad en mi PS5, paso a paso: copiar las partidas, editar una y volver a cargarla. Dale una estrella al repositorio y compártelo si quieres ese vídeo.
+> 
+> **¿Necesitas ayuda?** Si algo no queda claro, pregúntalo en los comentarios del vídeo o [abre una incidencia](https://github.com/htsecurity/HTransferPS5/issues) (nunca adjuntes tus partidas): intentaré ayudar a todos.
 
 ## Cómo funciona
 

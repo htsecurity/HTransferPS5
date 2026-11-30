@@ -13,6 +13,8 @@ HTransferPS5 is a free desktop app that keeps a safe copy of your PS5 saves on y
 
 > [!TIP]
 > **Support the project ⭐** If HTransferPS5 and [GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab) get enough support (stars, shares, feedback), I'll record the whole process for real on my own PS5, step by step: backing up the saves, editing one and loading it back. Star the repo and share it if you want that video.
+> 
+> **Need help?** If something isn't clear, ask in the video comments or [open an issue](https://github.com/htsecurity/HTransferPS5/issues) (never attach your save files): I'll try to help everyone.
 
 ## How it works
 
