@@ -7,7 +7,7 @@
 
 ![HTransferPS5: back up, verify and restore your PS5 saves](docs/images/banner.en.png)
 
-HTransferPS5 is a free desktop app that keeps a safe copy of your PS5 saves on your computer. You download your saves with **GarlicTransfer**, a separate app. HTransferPS5 stores them in a local library, keeps several versions, checks with SHA-256 that no file has changed, and exports a copy whenever you need one. It never connects to the PS5 itself. It runs on macOS, Windows and Linux, in English or Spanish.
+HTransferPS5 is a free desktop app that keeps a safe copy of your PS5 saves on your computer. You download your saves with **GarlicTransfer**, a separate app. HTransferPS5 stores them in a local library, keeps several versions, checks with SHA-256 that no file has changed, and exports a copy whenever you need one. It never connects to the PS5 itself. There are builds for macOS, Windows and Linux, in English or Spanish.
 
 [Download](#download) · [Receive saves](#receive-and-back-up-your-saves) · [Send a save back](#send-a-save-back-to-your-ps5) · [FAQ](#faq) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [MCP](docs/MCP.md)
 
@@ -74,16 +74,16 @@ The app follows your system language (English or Spanish). Change it with the **
 ## Send a save back to your PS5
 
 > [!WARNING]
-> Uploading can overwrite or remove saves on the PS5, and GarlicTransfer asks you to delete that game's saves on the console first. Before you start, back up your current progress somewhere you can restore it from, such as [PlayStation Plus cloud storage](https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/) or a [USB backup](https://www.playstation.com/en-us/support/hardware/back-up-ps5-data-USB/). Restoring a USB console backup erases the current data on the PS5.
+> Uploading can overwrite or remove saves on the PS5. If you are replacing a save that is already there, GarlicTransfer asks you to delete it on the console first. Before you start, back up your current progress somewhere you can restore it from, such as [PlayStation Plus cloud storage](https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/) or a [USB backup](https://www.playstation.com/en-us/support/hardware/back-up-ps5-data-USB/). Restoring a USB console backup erases the current data on the PS5.
 
 1. **Keep a verified copy.** In HTransferPS5, **Verify** the version you want and **Export** it to a folder outside the library. Keep the file structure, the profile folder with its transfer metadata, and a second copy.
-2. **Clear the game's saves on the PS5.** Delete that game's saves on the console, as GarlicTransfer asks.
+2. **Replacing a save? Delete it on the PS5 first.** GarlicTransfer says: "If replacing an existing save, delete it on the PS5. New external saves do not need this step."
 3. **Prepare the upload.** In GarlicTransfer, click **PC to PS5 → Prepare Upload**. Under **Upload destination**, choose the user, tick the game or its saves, and click **Upload**.
 4. **Accept it on the PS5.** Go to **Settings → System → System Software → Data Transfer**, select **GarlicTransfer** and follow the prompts. Don't press the PS5 power button during an upload.
 5. **Check it.** When the transfer ends, click **Cancel** in GarlicTransfer to stop waiting. Open the game with the right profile and load the save.
 
 > [!NOTE]
-> GarlicTransfer uploads the saves in its own download folder for that console. It has no "pick an HTransferPS5 backup" button. HTransferPS5's export gives you a verified copy of the files, and the app's **Send to PS5** guide repeats these steps. SHA-256 only proves the files are unchanged: whether the game, account and console software accept a save shows when you load it. The steps depend on your GarlicTransfer version and PS5 system software. See also the [official PlayStation transfer guide](https://www.playstation.com/en-us/support/hardware/transfer-games-saved-data-ps4-ps5/).
+> GarlicTransfer uploads the saves in its own download folder for that console. It has no "pick an HTransferPS5 backup" button. HTransferPS5's export gives you a verified copy of the files, and the app has a shorter **Send to PS5** guide. SHA-256 only proves the files are unchanged: whether the game, account and console software accept a save shows when you load it. The steps depend on your GarlicTransfer version and PS5 system software. See also the [official PlayStation transfer guide](https://www.playstation.com/en-us/support/hardware/transfer-games-saved-data-ps4-ps5/).
 
 ![HTransferPS5 home screen with a sample backup](docs/screenshots/desktop.en.webp)
 
@@ -95,7 +95,7 @@ Open **Find saves**, type the game title and click **Search GitHub**. Open a rep
 
 ## Story editor
 
-The **Save editor** shows any file's type, size and SHA-256 after **Choose file** (JSON shows up to 8 KiB; ZIP and other binary files show the first 64 bytes as hex). For GTA VI story mode it edits a **decrypted JSAV copy**. It needs Python 3.10 or later, and the first time, **Set up editor** downloads the Save Garage 1.36.2 modules and checks their hashes. Click **View save details**, choose **Unlock all 61 cheats**, **Max out Jason and Lucía's attributes**, **Fill armour**, **Health** (for the active character) or each character's profile score (check the rating name in game), then click **Save an edited copy** with a new name. Edits run on your computer, and your original file is never changed. For the full editor, with money, parts of the 100% checklist, characters and raw stats, use **[GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)**. Its README also explains how to get the decrypted file.
+The **Save editor** shows any file's type, size and SHA-256 after **Choose file** (JSON shows up to 8 KiB; ZIP and other binary files show the first 64 bytes as hex). For GTA VI story mode it edits a **decrypted JSAV copy**. It needs Python 3.10 or later, and the first time, **Set up editor** downloads the Save Garage 1.36.2 modules and checks their hashes. Click **View save details**, choose **Unlock all 61 cheats**, **Max out Jason and Lucía’s attributes**, **Fill armour**, **Health** (for the active character) or each character's profile score (check the rating name in game), then click **Save an edited copy** with a new name. Edits run on your computer, and your original file is never changed. For the full editor, with money, parts of the 100% checklist, characters and raw stats, use **[GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab)**. Its README also explains how to get the decrypted file.
 
 > [!WARNING]
 > **Cheats are Experimental.** The editor marks them unlocked in the copy, but we haven't seen them in game yet, so keep your backup. Super Jump can't be unlocked. Using a cheat in game turns off saving and trophies for that session. Story mode only: never use edited saves online.

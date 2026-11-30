@@ -7,7 +7,7 @@
 
 ![HTransferPS5: guarda, verifica y restaura tus partidas de PS5](docs/images/banner.es.png)
 
-HTransferPS5 es una aplicación de escritorio gratuita que guarda una copia segura de tus partidas de PS5 en tu ordenador. Las partidas se descargan con **GarlicTransfer**, una aplicación aparte. HTransferPS5 las guarda en una biblioteca local, conserva varias versiones, comprueba con SHA-256 que ningún archivo ha cambiado y exporta una copia cuando la necesites. Nunca se conecta a la PS5 por sí misma. Funciona en macOS, Windows y Linux, en español o en inglés.
+HTransferPS5 es una aplicación de escritorio gratuita que guarda una copia segura de tus partidas de PS5 en tu ordenador. Las partidas se descargan con **GarlicTransfer**, una aplicación aparte. HTransferPS5 las guarda en una biblioteca local, conserva varias versiones, comprueba con SHA-256 que ningún archivo ha cambiado y exporta una copia cuando la necesites. Nunca se conecta a la PS5 por sí misma. Hay versiones para macOS, Windows y Linux, en español o en inglés.
 
 [Descarga](#descarga) · [Recibir partidas](#recibir-y-guardar-tus-partidas) · [Devolver una partida](#devolver-una-partida-a-tu-ps5) · [Preguntas frecuentes](#preguntas-frecuentes) · [Solución de problemas](docs/TROUBLESHOOTING.es.md) · [MCP](docs/MCP.es.md)
 
@@ -74,16 +74,16 @@ La aplicación sigue el idioma del sistema (español o inglés). Puedes cambiarl
 ## Devolver una partida a tu PS5
 
 > [!WARNING]
-> Subir partidas puede sobrescribir o borrar partidas de la PS5, y GarlicTransfer te pide que borres antes las partidas de ese juego en la consola. Antes de empezar, guarda tu progreso actual en un sitio desde el que puedas recuperarlo, como el [almacenamiento en la nube de PlayStation Plus](https://www.playstation.com/es-es/support/subscriptions/ps5-ps-plus-cloud-storage/) o una [copia en USB](https://www.playstation.com/es-es/support/hardware/back-up-ps5-data-USB/). Restaurar una copia de consola en USB borra los datos actuales de la PS5.
+> Subir partidas puede sobrescribir o borrar partidas de la PS5. Si vas a sustituir una partida que ya está en la consola, GarlicTransfer te pide que la borres antes. Antes de empezar, guarda tu progreso actual en un sitio desde el que puedas recuperarlo, como el [almacenamiento en la nube de PlayStation Plus](https://www.playstation.com/es-es/support/subscriptions/ps5-ps-plus-cloud-storage/) o una [copia en USB](https://www.playstation.com/es-es/support/hardware/back-up-ps5-data-USB/). Restaurar una copia de consola en USB borra los datos actuales de la PS5.
 
 1. **Ten una copia verificada.** En HTransferPS5, pulsa **Verificar** en la versión que quieres y después **Exportar** para guardarla en una carpeta fuera de la biblioteca. Conserva la estructura de archivos, la carpeta del perfil con sus metadatos de transferencia y una segunda copia.
-2. **Borra las partidas del juego en la PS5.** Borra las partidas de ese juego en la consola, como pide GarlicTransfer.
+2. **¿Vas a sustituir una partida? Bórrala antes en la PS5.** GarlicTransfer dice: «If replacing an existing save, delete it on the PS5. New external saves do not need this step.» (si sustituyes una partida existente, bórrala en la PS5; las partidas externas nuevas no necesitan este paso).
 3. **Prepara la subida.** En GarlicTransfer, pulsa **PC to PS5 → Prepare Upload**. En **Upload destination**, elige el usuario, marca el juego o sus partidas y pulsa **Upload**.
 4. **Acéptala en la PS5.** Ve a **Ajustes → Sistema → Software del sistema → Transferencia de datos**, elige **GarlicTransfer** y sigue las instrucciones. No pulses el botón de encendido de la PS5 durante la subida.
 5. **Compruébalo.** Cuando termine la transferencia, pulsa **Cancel** en GarlicTransfer para dejar de esperar. Abre el juego con el perfil correcto y carga la partida.
 
 > [!NOTE]
-> GarlicTransfer sube las partidas de su propia carpeta de descargas de esa consola. No tiene un botón para «elegir una copia de HTransferPS5». La exportación de HTransferPS5 te da una copia verificada de los archivos, y la guía **Enviar a PS5** de la aplicación repite estos pasos. SHA-256 solo demuestra que los archivos no han cambiado: si el juego, la cuenta y el software de la consola aceptan la partida se ve al cargarla. Los pasos dependen de tu versión de GarlicTransfer y del software del sistema de la PS5. Consulta también la [guía oficial de transferencia de PlayStation](https://www.playstation.com/es-es/support/hardware/transfer-games-saved-data-ps4-ps5/).
+> GarlicTransfer sube las partidas de su propia carpeta de descargas de esa consola. No tiene un botón para «elegir una copia de HTransferPS5». La exportación de HTransferPS5 te da una copia verificada de los archivos, y la aplicación tiene una guía **Enviar a PS5** más breve. SHA-256 solo demuestra que los archivos no han cambiado: si el juego, la cuenta y el software de la consola aceptan la partida se ve al cargarla. Los pasos dependen de tu versión de GarlicTransfer y del software del sistema de la PS5. Consulta también la [guía oficial de transferencia de PlayStation](https://www.playstation.com/es-es/support/hardware/transfer-games-saved-data-ps4-ps5/).
 
 ![Inicio de HTransferPS5 con una copia de demostración](docs/screenshots/desktop.webp)
 
