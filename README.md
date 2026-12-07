@@ -18,9 +18,11 @@ HTransferPS5 is a free desktop app that keeps a safe copy of your PS5 saves on y
 
 ## Video tutorials
 
-- ▶ **Short: back up your PS5 saves (GarlicTransfer + HTransferPS5):** [youtube.com/shorts/UvvQN41IzMw](https://youtube.com/shorts/UvvQN41IzMw)
-- ▶ **Full tutorial (3.5 min): back up, edit a GTA VI save with [GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab) and load it on your PS5:** [watch on YouTube](https://www.youtube.com/watch?v=p83wIQeZahg)
-- En español: [copia de tus partidas](https://youtube.com/shorts/VjIZe86GOkA) · [tutorial completo](https://www.youtube.com/watch?v=Qldwy0EFGoc)
+- ▶ **Short: back up your PS5 saves (GarlicTransfer + HTransferPS5):** [youtube.com/shorts/Uc3q78FvIQc](https://youtube.com/shorts/Uc3q78FvIQc)
+- ▶ **Full tutorial (3.5 min): back up, edit a GTA VI save with [GTA VI Save Lab](https://github.com/htsecurity/GTA-VI-Save-Lab) and load it on your PS5:** [watch on YouTube](https://www.youtube.com/watch?v=D-oJakhgjRg)
+- En español: [copia de tus partidas](https://youtube.com/shorts/H-ozB-mRduM) · [tutorial completo](https://www.youtube.com/watch?v=0BGYkJ6Bp5w)
+
+All videos: [htsecurity on YouTube](https://www.youtube.com/@htsecuritygithub).
 
 ## How it works
 
