@@ -218,6 +218,8 @@ The optional MCP server lets an AI client list and verify backups, read-only: [S
 
 </details>
 
+Maintained by [htsecurity](https://github.com/htsecurity). You'll find my other apps at [htsecurity.github.io](https://htsecurity.github.io/en/).
+
 ## Credits and licence
 
 - Transfers are done by **[GarlicTransfer](https://github.com/earthonion/GarlicTransfer)** by earthonion, a separate app. The transfer keys come from workers run by the **GarlicSaves volunteers**.

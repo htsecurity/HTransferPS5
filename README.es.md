@@ -218,6 +218,8 @@ El servidor MCP opcional permite que un cliente de IA liste y verifique copias, 
 
 </details>
 
+Mantenido por [htsecurity](https://github.com/htsecurity). Mis otras aplicaciones están en [htsecurity.github.io](https://htsecurity.github.io/).
+
 ## Créditos y licencia
 
 - Las transferencias las hace **[GarlicTransfer](https://github.com/earthonion/GarlicTransfer)**, de earthonion, una aplicación aparte. Las claves de las transferencias salen de los equipos (workers) que mantienen los **voluntarios de GarlicSaves**.
